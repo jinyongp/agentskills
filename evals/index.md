@@ -4,6 +4,7 @@ Find a skill by category. Each record states its own checked revision, evidence,
 
 ## Workflow
 
+- [adr](adr/README.md)
 - [api-design](api-design/README.md)
 - [benchmark](benchmark/README.md)
 - [ci-fix](ci-fix/README.md)
