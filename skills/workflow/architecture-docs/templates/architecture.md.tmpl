@@ -1,0 +1,46 @@
+# <System or subsystem> architecture
+
+<!-- Starting structure for a new document. Follow project conventions instead
+when present. Keep only sections useful to the requested audience and question;
+these are alternatives, not a requirement to produce every view. -->
+
+## Scope and evidence
+
+<Audience and question this document answers; system boundary and exclusions.>
+<Inspected revision/date and environment where relevant. Identify whether this
+describes implemented code, configured/intended deployment, or observed runtime.>
+
+## System context
+
+<System purpose, supported actors, external systems, responsibilities, and
+relationships. Cite sources; mark inferred actors or unresolved boundaries.>
+
+## Runtime structure
+
+<Runnable/deployable applications and data stores, their responsibilities, and
+important data ownership. Identify internal components only when useful. Libraries
+can explain responsibilities without being presented as separate running services.>
+
+<Diagram or table in the project's format. Name the scope and abstraction level.
+Label relationships with direction and purpose/data; state known protocols and
+sync/async behavior. Explain uncertainty near the claim.>
+
+## <Selected detailed view, if needed>
+
+<Choose a focused component breakdown, interaction, or deployment view to answer a
+remaining reader question. A deployment view names one environment and distinguishes
+configuration from observed deployment. Keep names consistent with other views.>
+
+## Evidence and open questions
+
+<Link claims to relevant source locations or supplied artifacts. Separate observed
+facts, reasoned inferences, unknowns, and conflicting evidence. State material gaps
+and what source would resolve them. Avoid dumping the repository inventory.>
+
+<Link applicable ADRs for historical decision rationale. Preserve accepted limits;
+record a requested proposed design separately from the current model.>
+
+<!-- When C4 terminology needs clarification, consult its primary explanations:
+Container view: https://c4model.com/diagrams/container
+Deployment view: https://c4model.com/diagrams/deployment
+These explain different views; they do not mandate a fixed diagram set. -->

@@ -7,6 +7,7 @@ Choose a skill for the work you need done. These are independent workflows, not 
 ## Understand and plan
 
 - [survey](survey/SKILL.md) — Map a repository without running project code.
+- [architecture-docs](architecture-docs/SKILL.md) — Document and maintain current system boundaries, runtime units, and interactions.
 - [trace](trace/SKILL.md) — Explain one codebase journey with source citations.
 - [research](research/SKILL.md) — Investigate an external question using primary evidence.
 - [domain-modeling](domain-modeling/SKILL.md) — Resolve ambiguous business terms and rules.

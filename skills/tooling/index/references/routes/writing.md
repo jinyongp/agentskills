@@ -4,7 +4,7 @@
 Draft or revise prose, summarize sources, or apply requested language and delivery guidance.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 1 of 1. Choices 1-10 of 10; 0 on other pages.
+Page 1 of 1. Choices 1-11 of 11; 0 on other pages.
 
 - Draft new reader-facing prose from a brief or evidence; choose a more specific document workflow when it fits.
   Skill: `write`
@@ -21,6 +21,9 @@ Page 1 of 1. Choices 1-10 of 10; 0 on other pages.
 - Create, revise, or review developer guides, API references, examples, or documentation structure.
   Skill: `dev-docs`
   Source: `../../writing/dev-docs/SKILL.md`
+- Write, review, or update a system's current architecture views and supporting evidence; ADR rationale and implementation planning are separate.
+  Skill: `architecture-docs`
+  Source: `../../workflow/architecture-docs/SKILL.md`
 - The deliverable is Korean reader-facing prose needing language guidance; Korean conversation alone is not a trigger.
   Skill: `korean-writing`
   Source: `../../writing/korean-writing/SKILL.md`

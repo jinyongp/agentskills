@@ -4,11 +4,14 @@
 Map a project, follow behavior, or investigate an external question.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 1 of 1. Choices 1-3 of 3; 0 on other pages.
+Page 1 of 1. Choices 1-4 of 4; 0 on other pages.
 
 - Need a repository overview, relevant files, conventions, and commands before work; inspect without running project code.
   Skill: `survey`
   Source: `../../workflow/survey/SKILL.md`
+- Create or maintain a current system architecture model with source-backed boundaries, runtime units, and interactions; repository mapping and decision history are separate.
+  Skill: `architecture-docs`
+  Source: `../../workflow/architecture-docs/SKILL.md`
 - Need to explain one existing behavior by following its trigger, calls, data effects, and outcome.
   Skill: `trace`
   Source: `../../workflow/trace/SKILL.md`

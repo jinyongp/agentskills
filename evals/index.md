@@ -6,6 +6,7 @@ Find a skill by category. Each record states its own checked revision, evidence,
 
 - [adr](adr/README.md)
 - [api-design](api-design/README.md)
+- [architecture-docs](architecture-docs/README.md)
 - [benchmark](benchmark/README.md)
 - [ci-fix](ci-fix/README.md)
 - [close](close/README.md)
