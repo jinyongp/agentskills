@@ -1,5 +1,20 @@
 # verify evaluation
 
+## Appearance preservation
+
+| Scenario | Expected decision |
+| --- | --- |
+| A rendering migration promises unchanged appearance and an accepted capture differs in one tested state | Keep the baseline fixed, inspect the diff under matched conditions, and report the affected state. |
+| The old UI cannot run and no trusted baseline exists | Report that parity cannot be established. Do not promote the changed UI capture into the expected result. |
+
+## Reusable project checks
+
+| Scenario | Expected decision |
+| --- | --- |
+| Asked to capture the existing export check for future runs | Reuse the supported entry point, check readiness, exercise a representative export, inspect the resulting file, and ensure the evidence survives cleanup. |
+| Asked to run verification once | Run the scoped checks without adding a persistent procedure. |
+| A maintenance pass sees a stale flag, a blocked journey, and a reproducible product regression | Correct the documented flag if supported, record the blocked journey, and retain the expected behavior while reporting the regression. |
+
 ## Independent execution — 2026-10-22
 
 [Completed readiness assessment](../upstream-refresh/behavior-results.md) obtained

@@ -22,9 +22,9 @@ Run checks for requested behavior and preservation criteria.
 The optional runner needs Python 3.11+ on POSIX; checks need their own environment.
 On Windows, run checks directly with project log capture.
 
-Read [references/evidence.md](references/evidence.md) for background checks or reusing evidence.
-Read [references/cadence.md](references/cadence.md) when scheduling checks across
-several work units or preparing an expensive final check.
+- [Evidence](references/evidence.md) for background checks or evidence reuse.
+- [Cadence](references/cadence.md) for staged or expensive checks.
+- [Project checks](references/project-checks.md) to capture or maintain reusable checks.
 
 ## Run and interpret
 
@@ -38,7 +38,7 @@ several work units or preparing an expensive final check.
    - Feature/refactor: trace changed inputs/outputs into callers. Select checks that
      exercise the changed path and a contract it could break; reuse evidence only
      while its relevant code, configuration, and environment match.
-   - UI: inspect relevant viewports and interactions using available browser tools.
+   - UI: check viewports, interactions, and [visual parity](references/visual-parity.md) as required.
    - Docs/config: check commands, links, paths, or the affected tool directly.
    - Database: use an isolated fixture for migration/data effects; live writes need
      authorization. Dependencies: check manifest/lock pairing and affected imports.
