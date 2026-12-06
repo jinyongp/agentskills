@@ -45,12 +45,12 @@ a listing does not prove installation. Consider other available skill metadata.
 - [Verify, test, or prepare release](references/routes/verify.md) — Run checks, choose or write tests, measure performance, or prepare QA and rollout.
 - [Operate Git](references/routes/git.md) — Manage ignore rules, branches, commits, conflicts, synchronization, worktrees, or pull requests.
 - [Write, edit, or shape an answer](references/routes/writing.md) — Draft or revise prose, summarize sources, or apply requested language and delivery guidance.
-- [Design or inspect an interface](references/routes/interface.md) — Handle visual hierarchy, responsive behavior, accessibility, mobile browsers, or UI content extremes.
+- [Design or inspect an interface](references/routes/interface.md) — Choose a visual direction or handle interface composition, responsive behavior, accessibility, mobile browsers, or UI content extremes.
 - [Build or investigate motion](references/routes/motion.md) — Name, implement, debug, review, or measure web and native animation.
 
 ## Full catalog
 
-- [Frontend](references/catalog/frontend.md) — 15 skills; 1 page.
+- [Frontend](references/catalog/frontend.md) — 16 skills; 1 page.
 - [Git](references/catalog/git.md) — 7 skills; 1 page.
 - [Tooling](references/catalog/tooling.md) — 2 skills; 1 page.
 - [Workflow](references/catalog/workflow.md) — 40 skills; 2 pages.

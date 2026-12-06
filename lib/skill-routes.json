@@ -114,8 +114,9 @@
   {
     "id": "interface",
     "title": "Design or inspect an interface",
-    "when": "Handle visual hierarchy, responsive behavior, accessibility, mobile browsers, or UI content extremes.",
+    "when": "Choose a visual direction or handle interface composition, responsive behavior, accessibility, mobile browsers, or UI content extremes.",
     "choices": [
+      {"skill": "web-art-direction", "when": "Establish a visual direction for a new web page or major redesign. Present three moodboards for approval before implementation, then run a 35-item visual and usability review."},
       {"skill": "ui-design", "when": "Create, revise, or review interface composition, hierarchy, components, and meaningful states around actual tasks and content."},
       {"skill": "responsive", "when": "Layout fails across widths, content sizes, or zoom: diagnose reflow, overflow, stacking, and access."},
       {"skill": "mobile-web", "when": "Touch/hover, scrolling, viewport, safe-area, or on-screen keyboard behavior breaks in a mobile browser or PWA."},

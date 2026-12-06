@@ -62,6 +62,7 @@ Find a skill by category. Each record states its own checked revision, evidence,
 - [ui-design](ui-design/README.md)
 - [ui-library](ui-library/README.md)
 - [ui-stress](ui-stress/README.md)
+- [web-art-direction](web-art-direction/README.md)
 
 ## Git
 

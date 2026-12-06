@@ -6,6 +6,7 @@ Choose by the interface problem or interaction you want to improve.
 
 ## Design and usability
 
+- [web-art-direction](web-art-direction/SKILL.md) — Propose three visual directions for a new page or major redesign, get approval, then implement and review.
 - [ui-design](ui-design/SKILL.md) — Shape an interface around its content, tasks, and product identity.
 - [responsive](responsive/SKILL.md) — Fix reflow and access across widths and enlargement.
 - [accessibility](accessibility/SKILL.md) — Review or improve keyboard, focus, semantics, and perceivable states.
