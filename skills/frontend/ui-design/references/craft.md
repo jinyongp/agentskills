@@ -1,7 +1,7 @@
 # Component craft and spatial clarity
 
 Read only the section relevant to the requested design decision. These principles
-support the product's chosen identity; they do not prescribe an Apple-like appearance.
+support the product's chosen identity through task hierarchy and spatial clarity.
 
 ## Coherent defaults
 
