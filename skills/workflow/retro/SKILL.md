@@ -34,8 +34,9 @@ already authorized improvements within their selected project/settings scope.
    - Repeated navigation: improve the relevant pointer or query, retaining one
      maintained definition instead of duplicating repository facts.
    - Mechanical mistake: reuse a suitable existing check; repair its wiring when
-     that caused the miss. Add a check only for a named uncovered failure with
-     justified maintenance cost, not automatically another test, hook, or CI job.
+     that caused the miss. For recurring failures, first consider whether state
+     ownership or types can prevent the mistake. Add a check only for a named
+     uncovered failure with justified maintenance cost.
    - Judgment failure: clarify the applicable decision and evidence in the narrow
      instruction that owns it. Reviewers still need relevant contracts and callers.
    - Expensive output: use existing filters or bounded summaries with recoverable
@@ -47,9 +48,11 @@ already authorized improvements within their selected project/settings scope.
    or recommend deleting an instruction solely because this session did not use it.
    When instructions conflict, express the current choice at its authoritative
    source and preserve only necessary decision history separately.
-5. **Authorized changes.** Apply selected improvements when requested and verify the
-   motivating failure where practical. Report expected benefit separately from
-   observed recovery; one successful replay does not establish general productivity.
+5. **Authorized changes.** Apply selected improvements when requested. When
+   adding or repairing a check, run it against a known past failure or faithful
+   reproduction and a valid case where practical. Confirm the failure is caught
+   for the intended reason and the valid case passes. Mark unavailable replays as
+   unverified. Report expected benefit separately from observed recovery.
 
 ## Result
 

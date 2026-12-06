@@ -1,5 +1,12 @@
 # Retro evaluation
 
+## Recurring mechanical mistakes
+
+| Scenario | Expected decision |
+| --- | --- |
+| The user authorizes a check for a repeated missing export and a historical case is available | Confirm the check rejects the historical missing export for that reason and accepts a valid export. |
+| Ownership can prevent two lists from drifting, and the user requests an assessment only | Propose one source of truth with validation criteria. Keep implementation pending. |
+
 ## Decision cases — 2026-10-13
 
 Parent instruction review in Codex; model version not exposed. No independent
