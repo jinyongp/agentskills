@@ -1,5 +1,12 @@
 # debug evaluation
 
+## Shared assumptions
+
+| Scenario | Expected decision |
+| --- | --- |
+| Two changes to parser defaults both fail the same check and assume the same parser is selected | Observe which parser actually receives the input before changing any more defaults. |
+| Two attempted fixes failed different checks and share no demonstrated assumption | Continue evidence-led diagnosis without declaring a common cause. |
+
 ## Evidence and proportional workflow — 2026-10-13
 
 Parent instruction review in Codex; model version not exposed. No independent

@@ -50,7 +50,10 @@ Diagnose the reported symptom and apply a scoped fix when authorized.
    symptom does not reproduce, record what was tried and the remaining gap.
    A successful unrelated command does not disprove the reported bug.
 5. **Cause.** Trace relevant inputs, state, and callers; change one variable at a
-   time. Avoid broad speculative edits.
+   time. After two or more fixes based on the same assumption fail the same check,
+   state the shared assumption and test it directly before trying another fix that
+   relies on it. Choose a probe with a different expected result if the assumption
+   is false. Report any assumption you cannot test.
 6. **Correction.** When authorized, correct the demonstrated cause with the smallest
    scoped change. Add regression coverage when it proves the failure and matters;
    do not write tests that only repeat the implementation.
