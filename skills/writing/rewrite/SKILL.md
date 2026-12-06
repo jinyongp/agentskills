@@ -51,10 +51,11 @@ For a review-only request, return supported recommendations without editing file
 
 ## Language and composition
 
-This skill works alone across languages. Follow the requested output language;
-editing alone does not authorize translation. When language-specific guidance is
-also loaded, apply it to the relevant passages within this workflow and return one
-result. Review-only mode remains read-only regardless of accompanying style guidance.
+Follow the requested language. Translation needs its own scope. Apply any
+language-specific guidance within the same edit or read-only review.
+
+Read [references/prose-cleanup.md](references/prose-cleanup.md) for requests to
+unslop a draft or remove formulaic prose.
 
 ## Result
 

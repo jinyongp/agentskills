@@ -21,3 +21,8 @@ The bundled LICENSE retains upstream copyright and permission.
 Adapted on 2026-10-13: preserve source material, establish reader concepts,
 and retain paragraphs by contribution. No mandatory fragment format, fixed
 opening count, or per-paragraph interview is bundled.
+
+2026-11-23: the optional prose cleanup pass adapts diagnostic ideas from
+Lauren Tan's [unslop](https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/unslop/SKILL.md)
+(MIT). It uses contextual checks for generic claims, attribution, terminology,
+and repeated framing. The bundled LICENSE retains upstream copyright and permission.

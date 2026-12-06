@@ -1,5 +1,13 @@
 # Rewrite evaluation
 
+## Formulaic prose pass
+
+| Scenario | Expected decision |
+| --- | --- |
+| An edit request to unslop a release note with a generic claim and two names for the same setting | Remove the empty claim and keep the documented name. Preserve distinct names for related settings. |
+| A review-only request includes a material anecdote with a missing source and two different uncertainty statements | Flag the missing source and preserve both uncertainties. Return findings without editing. |
+| A light copyedit includes deliberate repetition in dialogue | Retain the intentional voice and keep the requested edit depth. |
+
 ## Current coverage
 
 - **Focus:** Source fidelity, concept order, and revision without flattening the author's voice.
