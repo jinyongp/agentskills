@@ -72,6 +72,7 @@
       {"skill": "test-maintenance", "when": "Improve an existing suite's redundancy, brittleness, flakiness, or cost while retaining meaningful detection."},
       {"skill": "benchmark", "when": "Measure performance or compare baseline and candidate under matched workloads; optimization is a separate change request."},
       {"skill": "qa-checklist", "when": "Prepare manual verification steps with preconditions, actions, and expected results; writing steps does not execute them."},
+      {"skill": "runbook", "when": "Prepare or review a reusable operational procedure, including diagnostic branches, verification, and recovery limits; writing the procedure does not execute it."},
       {"skill": "preflight", "when": "Identify deployment prerequisites and before/during/after rollout actions; do not deploy."}
     ]
   },
@@ -100,6 +101,7 @@
       {"skill": "readme", "when": "Create, revise, or review a package README for consumers, including installation and first use."},
       {"skill": "dev-docs", "when": "Create, revise, or review developer guides, API references, examples, or documentation structure."},
       {"skill": "architecture-docs", "when": "Write, review, or update a system's current architecture views and supporting evidence; ADR rationale and implementation planning are separate."},
+      {"skill": "runbook", "when": "Write, review, or maintain a reusable operational procedure with diagnostic branches, expected observations, verification, and recovery; documentation alone does not execute actions."},
       {"skill": "postmortem", "when": "Write, review, or update a durable incident postmortem from evidence; work-session retrospectives and live incident handling are separate."},
       {"skill": "korean-writing", "when": "The deliverable is Korean reader-facing prose needing language guidance; Korean conversation alone is not a trigger."},
       {"skill": "english-writing", "when": "The deliverable is English reader-facing prose needing language guidance; English conversation alone is not a trigger."},

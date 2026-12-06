@@ -1,0 +1,62 @@
+# <Operation or symptom>
+
+Adapt this starting structure to the project's format. Omit fields that do not
+change execution; label unresolved fields explicitly. Never fill a placeholder
+with an invented command, contact, measurement, or validation result.
+
+## Applicability
+
+- Objective and completion signal: <observable outcome>
+- Use when: <planned operation, trigger, or symptoms>
+- Supported targets/environments: <exact scope and how to confirm it>
+- Does not apply when: <condition and supported next procedure, if known>
+- Operator/access: <required role or permission; verified owner/escalation path>
+- Expected impact: <affected users, dependencies, downtime, or unknowns>
+
+## Before starting
+
+<Required tools, relevant versions, configuration, credentials by reference,
+dependencies, required input values, and evidence of target identity. Keep secrets
+out of the document. State prerequisites for disruptive actions beside those actions.>
+
+## Diagnose and act
+
+Give steps stable identifiers when other branches or alerts link to them. Separate
+read-only observations from actions with side effects. Repeat this block only for
+the branches needed by this procedure.
+
+### <Step ID: action or decision>
+
+- Condition: <evidence that selects this step>
+- Action: <exact grounded command or manual action, with target and parameters>
+- Expected observation: <recognizable output, metric, or state; source if useful>
+- Next: <branch selected by each relevant observation>
+- Stop/escalate when: <mismatch, failure, limit, or unexpected effect>
+- Retry limit: <supported count/time bound if retries are appropriate>
+- Evidence: <what to retain without exposing secrets>
+
+## Confirm completion
+
+<Observable checks for the intended outcome and affected dependencies. State what
+to do if they fail and when the procedure is complete.>
+
+## Recovery and escalation
+
+<Supported recovery actions, their prerequisites and expected observations.
+Identify irreversible effects and recovery limits. Where recovery is unknown,
+state the stopping point and the expertise/evidence needed. Use established
+escalation routes; mark missing ownership as unresolved.>
+
+## Sources and validation history
+
+- Source references: <relevant script/config/docs revision and links>
+- Last edited: <actual document revision/date; not a validation claim>
+- Current validation status: <which steps are verified, unverified, or stale>
+
+| Checked date | Procedure revision and steps | Environment/version | Method and result | Evidence and limits |
+| --- | --- | --- | --- | --- |
+| <actual date or unknown> | <scope> | <actual target> | <static review, isolated rehearsal, or operational execution; actual result> | <reference and unchecked paths> |
+
+Retain earlier checks with their original scope. A changed action, target, or
+dependency marks relevant prior verification stale until rechecked; editing this
+table does not validate the procedure.

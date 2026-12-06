@@ -37,6 +37,7 @@ Choose a skill for the work you need done. These are independent workflows, not 
 - [qa-checklist](qa-checklist/SKILL.md) — Prepare manual actions, setup, and expected outcomes.
 - [verify](verify/SKILL.md) — Run useful checks and report evidence and gaps.
 - [preflight](preflight/SKILL.md) — Identify deployment prerequisites and operational actions.
+- [runbook](runbook/SKILL.md) — Write and maintain reusable operational procedures with checks, failure branches, and recovery limits.
 - [close](close/SKILL.md) — Assess completion and commit readiness from existing evidence.
 
 ## Test

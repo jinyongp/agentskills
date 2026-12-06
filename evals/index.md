@@ -30,6 +30,7 @@ Find a skill by category. Each record states its own checked revision, evidence,
 - [retro](retro/README.md)
 - [review-loop](review-loop/README.md)
 - [review-map](review-map/README.md)
+- [runbook](runbook/README.md)
 - [security-review](security-review/README.md)
 - [spec-generator](spec-generator/README.md)
 - [survey](survey/README.md)

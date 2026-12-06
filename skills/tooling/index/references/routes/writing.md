@@ -4,7 +4,7 @@
 Draft or revise prose, summarize sources, or apply requested language and delivery guidance.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 1 of 2. Choices 1-11 of 12; 1 on other pages.
+Page 1 of 2. Choices 1-11 of 13; 2 on other pages.
 
 - Draft new reader-facing prose from a brief or evidence; choose a more specific document workflow when it fits.
   Skill: `write`
@@ -24,6 +24,9 @@ Page 1 of 2. Choices 1-11 of 12; 1 on other pages.
 - Write, review, or update a system's current architecture views and supporting evidence; ADR rationale and implementation planning are separate.
   Skill: `architecture-docs`
   Source: `../../workflow/architecture-docs/SKILL.md`
+- Write, review, or maintain a reusable operational procedure with diagnostic branches, expected observations, verification, and recovery; documentation alone does not execute actions.
+  Skill: `runbook`
+  Source: `../../workflow/runbook/SKILL.md`
 - Write, review, or update a durable incident postmortem from evidence; work-session retrospectives and live incident handling are separate.
   Skill: `postmortem`
   Source: `../../workflow/postmortem/SKILL.md`
@@ -36,8 +39,5 @@ Page 1 of 2. Choices 1-11 of 12; 1 on other pages.
 - Asked for a scannable status, progress, or handover briefing; it does not replace the underlying task.
   Skill: `brief`
   Source: `../../writing/brief/SKILL.md`
-- Asked for readable, answer-first explanations for ADHD or limited attention; keep essential depth.
-  Skill: `clear`
-  Source: `../../writing/clear/SKILL.md`
 
 Next page: `references/routes/writing.page-2.md` (relative to this skill).

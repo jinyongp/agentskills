@@ -4,8 +4,11 @@
 Draft or revise prose, summarize sources, or apply requested language and delivery guidance.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 2 of 2. Choices 12-12 of 12; 11 on other pages.
+Page 2 of 2. Choices 12-13 of 13; 11 on other pages.
 
+- Asked for readable, answer-first explanations for ADHD or limited attention; keep essential depth.
+  Skill: `clear`
+  Source: `../../writing/clear/SKILL.md`
 - Asked for blunt, terse conversation; brevity does not reduce authorized work or essential conditions.
   Skill: `terse`
   Source: `../../writing/terse/SKILL.md`

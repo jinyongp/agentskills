@@ -4,7 +4,7 @@
 Run checks, choose or write tests, measure performance, or prepare QA and rollout.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 1 of 1. Choices 1-11 of 11; 0 on other pages.
+Page 1 of 2. Choices 1-11 of 12; 1 on other pages.
 
 - Choose and execute suitable checks for a change and report actual results and unchecked scope.
   Skill: `verify`
@@ -36,8 +36,8 @@ Page 1 of 1. Choices 1-11 of 11; 0 on other pages.
 - Prepare manual verification steps with preconditions, actions, and expected results; writing steps does not execute them.
   Skill: `qa-checklist`
   Source: `../../workflow/qa-checklist/SKILL.md`
-- Identify deployment prerequisites and before/during/after rollout actions; do not deploy.
-  Skill: `preflight`
-  Source: `../../workflow/preflight/SKILL.md`
+- Prepare or review a reusable operational procedure, including diagnostic branches, verification, and recovery limits; writing the procedure does not execute it.
+  Skill: `runbook`
+  Source: `../../workflow/runbook/SKILL.md`
 
-End of this decision route.
+Next page: `references/routes/verify.page-2.md` (relative to this skill).
