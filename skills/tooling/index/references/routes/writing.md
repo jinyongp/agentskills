@@ -4,7 +4,7 @@
 Draft or revise prose, summarize sources, or apply requested language and delivery guidance.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 1 of 1. Choices 1-11 of 11; 0 on other pages.
+Page 1 of 2. Choices 1-11 of 12; 1 on other pages.
 
 - Draft new reader-facing prose from a brief or evidence; choose a more specific document workflow when it fits.
   Skill: `write`
@@ -24,6 +24,9 @@ Page 1 of 1. Choices 1-11 of 11; 0 on other pages.
 - Write, review, or update a system's current architecture views and supporting evidence; ADR rationale and implementation planning are separate.
   Skill: `architecture-docs`
   Source: `../../workflow/architecture-docs/SKILL.md`
+- Write, review, or update a durable incident postmortem from evidence; work-session retrospectives and live incident handling are separate.
+  Skill: `postmortem`
+  Source: `../../workflow/postmortem/SKILL.md`
 - The deliverable is Korean reader-facing prose needing language guidance; Korean conversation alone is not a trigger.
   Skill: `korean-writing`
   Source: `../../writing/korean-writing/SKILL.md`
@@ -36,8 +39,5 @@ Page 1 of 1. Choices 1-11 of 11; 0 on other pages.
 - Asked for readable, answer-first explanations for ADHD or limited attention; keep essential depth.
   Skill: `clear`
   Source: `../../writing/clear/SKILL.md`
-- Asked for blunt, terse conversation; brevity does not reduce authorized work or essential conditions.
-  Skill: `terse`
-  Source: `../../writing/terse/SKILL.md`
 
-End of this decision route.
+Next page: `references/routes/writing.page-2.md` (relative to this skill).

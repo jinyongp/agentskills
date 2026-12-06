@@ -20,6 +20,7 @@ Find a skill by category. Each record states its own checked revision, evidence,
 - [implement](implement/README.md)
 - [optimize](optimize/README.md)
 - [plan](plan/README.md)
+- [postmortem](postmortem/README.md)
 - [preflight](preflight/README.md)
 - [proposal](proposal/README.md)
 - [proposal-assessment](proposal-assessment/README.md)

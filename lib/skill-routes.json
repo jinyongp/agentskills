@@ -7,7 +7,8 @@
       {"skill": "survey", "when": "Need a repository overview, relevant files, conventions, and commands before work; inspect without running project code."},
       {"skill": "architecture-docs", "when": "Create or maintain a current system architecture model with source-backed boundaries, runtime units, and interactions; repository mapping and decision history are separate."},
       {"skill": "trace", "when": "Need to explain one existing behavior by following its trigger, calls, data effects, and outcome."},
-      {"skill": "research", "when": "Need external primary-source evidence or a comparison, beyond mapping local code."}
+      {"skill": "research", "when": "Need external primary-source evidence or a comparison, beyond mapping local code."},
+      {"skill": "postmortem", "when": "Reconstruct an incident record from evidence, including impact, timeline, response, contributing factors, and follow-up proposals; live response and bug fixing are separate."}
     ]
   },
   {
@@ -99,6 +100,7 @@
       {"skill": "readme", "when": "Create, revise, or review a package README for consumers, including installation and first use."},
       {"skill": "dev-docs", "when": "Create, revise, or review developer guides, API references, examples, or documentation structure."},
       {"skill": "architecture-docs", "when": "Write, review, or update a system's current architecture views and supporting evidence; ADR rationale and implementation planning are separate."},
+      {"skill": "postmortem", "when": "Write, review, or update a durable incident postmortem from evidence; work-session retrospectives and live incident handling are separate."},
       {"skill": "korean-writing", "when": "The deliverable is Korean reader-facing prose needing language guidance; Korean conversation alone is not a trigger."},
       {"skill": "english-writing", "when": "The deliverable is English reader-facing prose needing language guidance; English conversation alone is not a trigger."},
       {"skill": "brief", "when": "Asked for a scannable status, progress, or handover briefing; it does not replace the underlying task."},

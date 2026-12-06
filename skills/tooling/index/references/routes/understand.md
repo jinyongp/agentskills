@@ -4,7 +4,7 @@
 Map a project, follow behavior, or investigate an external question.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 1 of 1. Choices 1-4 of 4; 0 on other pages.
+Page 1 of 1. Choices 1-5 of 5; 0 on other pages.
 
 - Need a repository overview, relevant files, conventions, and commands before work; inspect without running project code.
   Skill: `survey`
@@ -18,5 +18,8 @@ Page 1 of 1. Choices 1-4 of 4; 0 on other pages.
 - Need external primary-source evidence or a comparison, beyond mapping local code.
   Skill: `research`
   Source: `../../workflow/research/SKILL.md`
+- Reconstruct an incident record from evidence, including impact, timeline, response, contributing factors, and follow-up proposals; live response and bug fixing are separate.
+  Skill: `postmortem`
+  Source: `../../workflow/postmortem/SKILL.md`
 
 End of this decision route.

@@ -55,6 +55,7 @@ Choose a skill for the work you need done. These are independent workflows, not 
 - [optimize](optimize/SKILL.md) — Improve a demonstrated performance bottleneck.
 - [handoff](handoff/SKILL.md) — Prepare or resume work across sessions.
 - [retro](retro/SKILL.md) — Review observed workflow friction and propose improvements.
+- [postmortem](postmortem/SKILL.md) — Preserve incident impact, timelines, contributing factors, response, and follow-up proposals from evidence.
 
 <!-- skills:end -->
 
