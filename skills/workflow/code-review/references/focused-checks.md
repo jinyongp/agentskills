@@ -1,8 +1,17 @@
 # Focused behavior checks
 
-Use when the user requests a limited boundary, failure, state, or dependency review.
+Use for a limited boundary, failure, state, or dependency review, or when a
+consequential change relies on behavior beyond the diff.
 Keep the selected checks and coverage explicit; a clean targeted pass is not a
 complete review of an otherwise uninspected change.
+
+Identify the facts the change most depends on for safe behavior. For each
+material fact, name what would break if it were false and choose the smallest
+check at the actual consumer or boundary that could disprove it. For example,
+when renaming a configuration key with compatibility promised, run the normal
+command against an old configuration and check the effective value. Inspect the
+pinned implementation or contract when a live check is impractical. Report the
+evidence obtained and the remaining gap. Continue reviewing the agreed scope.
 
 - Follow accepted inputs into their consumers. Check parsing, validation, ownership,
   and meaningful limits where the changed path relies on them. A missing local

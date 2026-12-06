@@ -12,3 +12,9 @@ or adapter counts.
 2026-10-15: added original decision-compliance and focused behavior-check references
 from agreed repository requirements. Public Unlearn workflow categories informed
 the task discussion; no upstream instructions or resources were incorporated.
+
+2026-11-23: focused and independent review guidance adapts Lauren Tan's pstack
+[blast-radius](https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/blast-radius/SKILL.md)
+and [interrogate](https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/interrogate/SKILL.md)
+(MIT). The adaptation retains source-based findings and scopes delegation
+separately. The bundled LICENSE retains upstream copyright and permission.

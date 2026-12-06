@@ -1,5 +1,13 @@
 # code-review evaluation
 
+## Consequential assumptions and independent review
+
+| Scenario | Expected decision |
+| --- | --- |
+| An import migration promises to retain saved jobs, but their persisted format is outside the diff | Check whether the normal scheduler still loads a saved job from before the change. Preserve the remaining review scope. |
+| Independent reviewers report the same defect and disagree on a second one | Merge the duplicate and confirm the disputed behavior independently. Preserve supported source findings if execution is unavailable. |
+| An ordinary review has no independent review request | Review directly within the agreed scope. |
+
 ## Current coverage
 
 - **Focus:** Written review criteria, evidence boundaries, and proportional review workflow.
