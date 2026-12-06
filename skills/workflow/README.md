@@ -21,6 +21,7 @@ Choose a skill for the work you need done. These are independent workflows, not 
 
 - [implement](implement/SKILL.md) — Build an agreed feature, fix, or refactor.
 - [debug](debug/SKILL.md) — Reproduce a bug, find its cause, and verify a fix.
+- [image-artifact-repair](image-artifact-repair/SKILL.md) — Detect and reduce lettering halos and color blotches on locally uniform raster surfaces.
 - [ci-fix](ci-fix/SKILL.md) — Diagnose failing CI and correct affected checks.
 - [dependency-update](dependency-update/SKILL.md) — Update selected dependencies and verify compatibility.
 - [api-design](api-design/SKILL.md) — Design or review a consumer-facing interface.

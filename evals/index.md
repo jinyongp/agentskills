@@ -17,6 +17,7 @@ Find a skill by category. Each record states its own checked revision, evidence,
 - [dependency-update](dependency-update/README.md)
 - [domain-modeling](domain-modeling/README.md)
 - [handoff](handoff/README.md)
+- [image-artifact-repair](image-artifact-repair/README.md)
 - [implement](implement/README.md)
 - [optimize](optimize/README.md)
 - [plan](plan/README.md)

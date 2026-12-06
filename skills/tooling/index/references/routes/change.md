@@ -4,7 +4,7 @@
 Change code, diagnose bugs or CI, upgrade dependencies, migrate data, or optimize.
 
 Choose by the requested outcome and permission; these are alternatives, not a sequence.
-Page 1 of 1. Choices 1-6 of 6; 0 on other pages.
+Page 1 of 1. Choices 1-7 of 7; 0 on other pages.
 
 - Implement an authorized feature or refactor; use a narrower workflow when it already covers the requested change.
   Skill: `implement`
@@ -12,6 +12,9 @@ Page 1 of 1. Choices 1-6 of 6; 0 on other pages.
 - A reported bug or failing command needs reproduction, cause analysis, a scoped fix, and regression checks.
   Skill: `debug`
   Source: `../../workflow/debug/SKILL.md`
+- Inspect or repair lettering halos and color blotches in raster images with locally uniform surfaces; image generation, typesetting replacement, and whole-photo smoothing are separate.
+  Skill: `image-artifact-repair`
+  Source: `../../workflow/image-artifact-repair/SKILL.md`
 - An identified revision or pull request has failing CI that needs diagnosis and correction.
   Skill: `ci-fix`
   Source: `../../workflow/ci-fix/SKILL.md`
