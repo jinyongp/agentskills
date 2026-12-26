@@ -10,3 +10,8 @@ original-case rechecks; no mandatory hypothesis count, test or reproduction gate
 Lauren Tan's pstack
 [attack-the-premise](https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/principle-attack-the-premise/SKILL.md)
 (MIT). The bundled LICENSE retains upstream copyright and permission.
+
+The CI workflow draws inspiration from
+[Sentry iterate-pr](https://github.com/getsentry/skills/tree/main/skills/iterate-pr)
+(Apache-2.0). Guidance is independently written. Automatic pushes and bot-name
+lists are not required.

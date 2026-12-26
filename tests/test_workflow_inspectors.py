@@ -11,7 +11,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOWS = ("review-map", "dependency-review", "qa-checklist", "preflight")
+WORKFLOWS = ("code-review", "dependency-review", "verify", "preflight")
 
 
 class WorkflowInspectorTests(unittest.TestCase):

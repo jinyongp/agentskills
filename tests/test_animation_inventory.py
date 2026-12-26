@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-HELPER = Path(__file__).resolve().parents[1] / 'skills/frontend/animation-audit/scripts/inventory.py'
+HELPER = Path(__file__).resolve().parents[1] / 'skills/frontend/animation-review/scripts/inventory.py'
 
 
 class AnimationInventoryTests(unittest.TestCase):

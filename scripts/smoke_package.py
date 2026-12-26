@@ -17,11 +17,11 @@ from npm_cli import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_FIXTURES = (
     ("workflow", "survey"), ("tooling", "skill-review"),
-    ("workflow", "spec-generator"), ("workflow", "trace"),
-    ("workflow", "review-map"), ("workflow", "dependency-review"),
-    ("workflow", "qa-checklist"), ("workflow", "preflight"),
+    ("workflow", "spec-generator"), ("workflow", "debug"),
+    ("frontend", "animation-review"), ("workflow", "dependency-review"),
+    ("workflow", "verify"), ("workflow", "preflight"),
     ("workflow", "code-review"), ("workflow", "test"),
-    ("workflow", "queue"), ("git", "git-commit"), ("git", "git-worktree"),
+    ("workflow", "plan"), ("git", "git-commit"), ("git", "git-branch"),
 )
 
 
@@ -53,6 +53,9 @@ def main():
              "--no-audit", "--no-fund", str(archive)], project, env)
         package = prefix / "node_modules/@jinyongp/agentskills"
         shim = prefix / "node_modules/.bin" / ("agentskills.cmd" if os.name == "nt" else "agentskills")
+        merges = json.loads((ROOT / "lib/skill-merges.json").read_text(encoding="utf-8"))
+        requested = [name for _, name in CONTENT_FIXTURES] + list(merges)
+        names = sorted({merges.get(name, name) for name in requested})
 
         def shell_invoke(shell, *args):
             if shell == "powershell":
@@ -85,8 +88,7 @@ def main():
                 rules = base / (".codex/AGENTS.md" if global_scope else "AGENTS.md")
                 rules.parent.mkdir(parents=True, exist_ok=True)
                 rules.write_bytes(original)
-                names = [name for _, name in CONTENT_FIXTURES]
-                shell_invoke(shell, "add", "--agent", "codex", "--skill", *names, *scope, "--yes")
+                shell_invoke(shell, "add", "--agent", "codex", "--skill", *requested, *scope, "--yes")
                 shell_invoke(shell, "add", "--agent", "claude", "--skill", *names, *scope, "--yes")
                 shared = base / ".agents/skills/survey"
                 for category, name in CONTENT_FIXTURES:

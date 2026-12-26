@@ -70,7 +70,7 @@ class SkillIndexTests(unittest.TestCase):
         return {path.relative_to(self.root): path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
 
     def test_catalog_preserves_distinct_intents_without_loading_bodies(self):
-        intentions = {"code-review": "Find defects; report only.", "review-loop": "Review and fix the requested scope.", "verify": "Run checks and report evidence."}
+        intentions = {"code-review": "Review a change.", "debug": "Diagnose a failure.", "verify": "Run checks and report evidence."}
         for name, summary in intentions.items():
             self.add(name, summary)
             # Generation needs names and catalog intent, not valid/readable bodies.
@@ -250,7 +250,7 @@ class SkillIndexTests(unittest.TestCase):
         authored = {choice["skill"] for route in read_routes(ROOT) for choice in route["choices"]}
         distributed = {p.parent.name for p in (ROOT / "skills").glob("*/*/SKILL.md")} - {"index"}
         self.assertEqual(authored, distributed)
-        expected = {"spec-generator", "plan", "code-review", "review-loop"}
+        expected = {"spec-generator", "plan", "code-review", "verify"}
         for name in expected:
             self.add(name, "Selected task.")
         self.add("new-task", "An additional task available through the catalog.")

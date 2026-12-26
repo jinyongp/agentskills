@@ -14,7 +14,7 @@ in the selected scope unless narrowed with `--agent`.
 ### Install selected skills and shared rules
 
 ```bash
-npx @jinyongp/agentskills@latest add --agent codex --skill review-loop verify --yes
+npx @jinyongp/agentskills@latest add --agent codex --skill code-review verify --yes
 ```
 
 `--skill` narrows skills; shared rules are still included. `--yes` applies without
@@ -31,7 +31,7 @@ npx @jinyongp/agentskills@latest add --agent claude --global --no-rules --yes
 ### Connect another agent to the same project skills
 
 ```bash
-npx @jinyongp/agentskills@latest add --agent claude --skill review-loop verify --no-rules --yes
+npx @jinyongp/agentskills@latest add --agent claude --skill code-review verify --no-rules --yes
 ```
 
 This reuses the shared skill content already installed for Codex.
@@ -68,15 +68,46 @@ update includes all missing bundled skills and records the catalog. Later update
 can distinguish newly added skills. Existing ownership and local-edit checks still
 apply to every addition; unrelated content is never adopted or overwritten.
 
+### Merged skill names
+
+Run `update` with the bundled installer in the original project or global scope.
+It installs the replacement before removing old connections. Local edits or
+missing files stop the migration. Restore the affected files before retrying.
+
+`add` and `update` accept either name. Selecting one name migrates all installed
+skills in the same row for the selected agents. For example, `update --skill test-unit`
+also folds an installed `test-contract` into `test`. Use `--agent` to limit connections.
+`remove` accepts only the exact installed name. `--rules-only` skips migration.
+
+| Former names | Current skill |
+| --- | --- |
+| `queue` | `plan` |
+| `trace` | `survey` |
+| `proposal-assessment` | `proposal` |
+| `review-loop`, `review-map` | `code-review` |
+| `ci-fix` | `debug` |
+| `benchmark` | `optimize` |
+| `test-unit`, `test-integration`, `test-contract`, `test-e2e`, `test-property` | `test` |
+| `qa-checklist`, `close` | `verify` |
+| `git-worktree` | `git-branch` |
+| `mobile-web` | `responsive` |
+| `ui-stress` | `ui-design` |
+| `animation-vocabulary` | `animate` |
+| `animation-audit`, `animation-opportunities` | `animation-review` |
+| `animation-performance` | `animation-debug` |
+| `readme` | `dev-docs` |
+| `rewrite`, `english-writing`, `korean-writing` | `write` |
+
+Use the current names in prompts. For installations managed by another tool,
+use that tool to install the replacement and remove the former skill.
+
 ### Automatically generated index
 
 `index` is generated locally by the CLI, not shipped as a fixed npm skill bundle.
 Every active managed installation receives it, including rules-only installations.
-It contains only task skills actually installed in this scope. Start with a task
-decision route: define product behavior, plan work, implement, review, verify, write,
-operate Git, or handle interfaces/motion. Routes distinguish nearby tasks and
-permissions, with additional expertise selected only when needed. They are selection
-guidance, not an automatic execution pipeline.
+It contains only task skills installed in this scope. Read a known skill
+directly. When the choice or path is unclear, use the index to distinguish
+similar tasks and their permissions. Add another skill only for a separate need.
 
 Both routes and full category catalogs give exact paths relative to the canonical
 `metadata.catalog-base` directory in the frontmatter. Use that base even when reading
@@ -101,8 +132,8 @@ owned generated index can be rebuilt by `update`.
 
 The index is saved after the selected task changes. If a batch fails, completed
 items remain; retry the command to reconcile the index with those completed items.
-Shared instructions ask agents to consult it, but generating the file does not
-force a host to load it automatically.
+Shared instructions recommend the index when the choice or path is unclear.
+The host determines which instructions it loads.
 
 ### Remove one skill and retain shared rules
 
@@ -237,7 +268,7 @@ npx @jinyongp/agentskills@latest update --global --yes
 
 Installation and helper execution have separate requirements. Python helpers need
 Python 3.11+; use the available interpreter (`python`, `py -3`, or `python3`) when
-following a skill's command. The optional `verify`, `debug`, and `ci-fix` runners
+following a skill's command. The optional `verify` and `debug` runners
 require POSIX process groups. Run the project's check/reproduction command directly
 on native Windows, or use WSL for those runners.
 

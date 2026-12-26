@@ -1,35 +1,18 @@
 # Focused behavior checks
 
-Use for a limited boundary, failure, state, or dependency review, or when a
-consequential change relies on behavior beyond the diff.
-Keep the selected checks and coverage explicit; a clean targeted pass is not a
-complete review of an otherwise uninspected change.
+Identify what would break if a consequential assumption were false. Choose the
+smallest authorized check at the real boundary that could disprove it. For
+example, after a compatible configuration rename, run the usual command with an
+old configuration and check the effective value. If execution is impractical,
+inspect the pinned contract or implementation and state the remaining uncertainty.
 
-Identify the facts the change most depends on for safe behavior. For each
-material fact, name what would break if it were false and choose the smallest
-check at the actual consumer or boundary that could disprove it. For example,
-when renaming a configuration key with compatibility promised, run the normal
-command against an old configuration and check the effective value. Inspect the
-pinned implementation or contract when a live check is impractical. Report the
-evidence obtained and the remaining gap. Continue reviewing the agreed scope.
+Follow the dependency that matters to this change.
 
-- Follow accepted inputs into their consumers. Check parsing, validation, ownership,
-  and meaningful limits where the changed path relies on them. A missing local
-  validator is not a defect if the actual trusted boundary enforces the contract.
-- Trace fallible operations through recovery. Account for global handlers, queue
-  retry semantics, and caller-visible failure outcomes. Flag a lost outcome or
-  unsupported recovery assumption, not every absent local catch statement.
-- Verify external interfaces against the receiver, installed version, and actual
-  registration/dispatch. Inheritance, generated code, and dynamic extensions can
-  supply a method; a failed text search alone cannot prove it is nonexistent.
-- Trace durable mutations into dependent readers, concurrent writers, and async
-  consumers. Establish the violated invariant and trigger before claiming data
-  loss or demanding a new transaction/recovery mechanism.
-- Check referenced symbols, configuration, routes, assets, and services in their
-  effective context. Distinguish missing requirements from inactive optional paths
-  and incomplete environment evidence.
+- For input and error handling, check where validation or recovery actually
+  happens. A caller, global handler, or queue may already provide it.
+- For external interfaces, inspect the installed version, registration, and
+  dispatch. Generated code or inheritance can hide a valid method from search.
+- For stored state, follow writes into concurrent and later readers, including
+  workers. Establish the broken invariant before claiming data loss.
 
-For a finding, establish the introduced expectation violation and code evidence.
-Keep hypotheses separate when runtime dispatch or environment cannot be verified.
-Reuse appropriate existing static/runtime checks instead of replacing uncertainty
-with a fabricated conclusion or a new requirement.
+Keep the rest of the requested review in scope.

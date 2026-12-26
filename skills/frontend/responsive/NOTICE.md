@@ -11,3 +11,10 @@ legitimate localized scrolling, input-specific checks, and evidence-based CSS ch
 Includes the repository's saved-record convention. No mandatory core, installation
 wizard, or global agent configuration is included. This notice is provenance,
 not required runtime reading.
+
+Mobile browser guidance adapted on 2026-10-06 from
+[emilkowalski/skills](https://github.com/emilkowalski/skills), commit
+`e8a175de22ae1e49370fc144c1f3bb9aeedf988d`, particularly
+`skills/mobile-native/SKILL.md`. The bundled [LICENSE](LICENSE) preserves Emil
+Kowalski's MIT copyright and permission notice. The adaptation covers scoped
+browser fixes, zoom and scroll affordances, hybrid input and keyboard verification.

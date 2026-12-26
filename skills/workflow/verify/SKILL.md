@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Choose and run checks for a requested change or validation task. Report evidence, failures, and unchecked scope without treating planned checks as passed.
+description: Run checks, prepare a manual QA checklist, or assess completion and commit readiness from existing evidence.
 license: MIT
 metadata:
   author: jinyongp
@@ -9,71 +9,32 @@ metadata:
 
 # Verify
 
-Run checks for requested behavior and preservation criteria.
+A checklist or readiness assessment alone starts no tests. Verification alone
+grants no fixes, commits, task updates, live writes or deployment.
 
-## Core rules
+- **Run checks.** Start with the existing check most likely to expose the
+  failure. Exercise affected callers and run required project checks. If a mock
+  replaces the changed boundary, check the real integration safely. Distinguish
+  setup failures from defects. For appearance comparisons, use
+  [visual parity](references/visual-parity.md).
+- **Manual QA.** Give necessary setup and pair each action with a visible
+  result, including relevant failure or recovery cases. Use isolated test
+  data. Explain how to confirm delayed effects or persistence. Skip manual
+  steps that add no evidence. For reusable procedures, see
+  [project checks](references/project-checks.md).
+- **Readiness.** Compare delivered behavior with the agreed scope using
+  existing evidence. For commit readiness, distinguish staged, unstaged and
+  untracked work and flag unrelated changes.
 
-- **Useful evidence.** Select checks for plausible failures, not a fixed list.
-  Not-needed means no useful signal. An unavailable required check is blocked;
-  give its exact prerequisite and affected completion criterion.
-- **Task boundary.** Editing fixes, publishing, and changing
-  unrelated configuration require task authorization.
+Report actual results separately from planned steps, blockers and gaps.
+For background jobs or reused results, check [evidence](references/evidence.md).
+For large Git comparisons, see [bounded inspection](references/change-inspection.md).
 
-The optional runner needs Python 3.11+ on POSIX; checks need their own environment.
-On Windows, run checks directly with project log capture.
+For noisy commands on POSIX with Python 3.11+, the optional runner
+`python3 <skill-root>/scripts/run_check.py` supports `run --help` and `log --help`.
+Timeout kills the process group (default 300 seconds). Start with `log --log <path>`
+and add `--offset <next_offset>` for later pages. Keep secrets out of excerpts.
 
-- [Evidence](references/evidence.md) for background checks or evidence reuse.
-- [Cadence](references/cadence.md) for staged or expensive checks.
-- [Project checks](references/project-checks.md) to capture or maintain reusable checks.
-
-## Run and interpret
-
-1. **Criteria.** Identify changed behavior, public contracts, and preservation needs.
-   Map criteria to observable evidence; preserve agreed limits from decisions/plans/
-   handoffs. Inspect relevant paths/commands. Earlier results apply only to their
-   tested state and environment; checks do not introduce new product requirements.
-2. **Checks.** Choose the smallest useful checks:
-   - Bug: reproduce the symptom and check the correction. Reuse adequate coverage;
-     add an edge case only for a distinct, meaningful uncovered failure.
-   - Feature/refactor: trace changed inputs/outputs into callers. Select checks that
-     exercise the changed path and a contract it could break; reuse evidence only
-     while its relevant code, configuration, and environment match.
-   - UI: check viewports, interactions, and [visual parity](references/visual-parity.md) as required.
-   - Docs/config: check commands, links, paths, or the affected tool directly.
-   - Database: use an isolated fixture for migration/data effects; live writes need
-     authorization. Dependencies: check manifest/lock pairing and affected imports.
-3. **Cadence.** Check meaningful work units, not every save. Run targeted checks first; honor
-   repository requirements. Integrate when shared behavior or unresolved risks need
-   it; use a real boundary check if isolated checks replace the changed serializer,
-   registration or persistence path. Required final checks stay pending until run.
-4. **Capture.** For noisy finite commands, execute the bundled helper without reading
-   its source. Supply the command explicitly; it performs no shell expansion:
-
-   ```bash
-   python3 scripts/run_check.py run --cwd <root> --log <new-log-path> -- <command> <args>
-   ```
-
-   Each JSON report is at most 4,000 characters. Full combined output stays in the
-   new log; existing logs are preserved. The default timeout is 300 seconds;
-   `--timeout <seconds>` kills the command's POSIX process group on expiry.
-5. **Detail.** Read only needed detail. Search relevant errors or request a
-   bounded page with `python3 scripts/run_check.py log --log <path> --offset <byte-offset>`.
-   Follow `next_offset` for required context; omissions are explicit. Logs may
-   contain sensitive data, so share only necessary excerpts.
-6. **Interpret.** Distinguish product/test failures from missing tools, setup, and infrastructure.
-   Fix only within scope; rerun affected checks after changes.
-
-## Result
-
-Report pass, fail, not-needed, or skipped/blocked, tested scope/state, and gaps.
-Separate run results from model judgments. A favorable review cannot
-replace required evidence; partial coverage stays incomplete.
-
-## Saved records
-
-Save only when requested or needed by this workflow. User/project paths take
-precedence; default: `<project-root>/.agents/artifacts/<run-id>/<skill-name>/`.
-Use a UTC timestamp plus unique suffix for a new run; reuse an explicitly shared ID.
-Add a short `summary.md` linking raw evidence when useful. Preserve existing files
-unless updating them was requested. Return exact paths; commit or publish records
-only when requested. Disposable command files use OS temp.
+Save records only when requested or needed. Use the specified path or
+`<project-root>/.agents/artifacts/<run-id>/<skill-name>/` (UTC timestamp plus
+unique suffix or a supplied ID). Never overwrite, commit, or publish records unasked.

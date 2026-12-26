@@ -1,74 +1,38 @@
 ---
 name: ui-design
-description: "Create, revise, or review interface composition using actual content, user tasks, and product identity. Use for layout, visual hierarchy, components, and meaningful UI states while respecting the requested edit scope."
+description: Design or review web or native interface layout, hierarchy and states. Stress-test content extremes, localization or missing data.
 license: MIT
 metadata:
   author: jinyongp
   category: frontend
 ---
 
-# Ui Design
+# UI Design
 
-Create, revise, or review the requested interface using its real tasks, content,
-and product identity. Reuse existing components and design conventions. A review
-returns recommendations; requested edits authorize only the named scope.
-Recover agreed scope and simplifications before judging completeness; retain their
-rationale. Resolve consequential missing direction from evidence or a focused question.
+Start with the user's task, actual content and existing components, typography
+and spacing. For competing page goals, consult [surface priorities](references/purpose.md).
 
-## Core rules
+Make the current state, decisive facts and next action easy to find. Keep
+labels with values, conditions with claims and actions with their targets.
+Preserve equal emphasis for peers and density that supports comparison.
+For a specific hierarchy, typography, feedback or layering problem, read the
+matching section of [component craft](references/craft.md).
 
-- **Real evidence.** Use supplied or verified facts; identify demo data. Logos,
-  testimonials, statistics, security claims, and product screenshots need evidence.
-  Expose missing material instead of manufacturing credibility.
-- **Honest actions.** Controls must fulfill their stated action. If an integration
-  is outside scope, provide an honest preview or clearly unavailable state and
-  report its limits. Local simulation is not a live integration.
-- **Usable states.** Keep essential information and actions usable across supported
-  widths, input, zoom, and themes. Use accessible primitives; decoration and motion
-  must preserve legibility, focus, and reduced-motion needs.
+Use verified product claims and assets. Label demo content and simulations.
+Controls should perform their stated action or explain why it is unavailable.
+Account for reachable failures and recovery within the requested scope.
 
-Read [references/craft.md](references/craft.md) for content grouping, hierarchy,
-component defaults, spatial feedback, layers, or typography. Read the matching section.
-Read [references/purpose.md](references/purpose.md) when choosing priorities for
-a landing page, task interface, reading surface, or showcase.
+For stress testing, use existing fixtures or mocks to exercise plausible
+content, locales or missing data through the actual data path. Avoid live
+writes and artificial markup changes. For unfamiliar combinations, see
+[stress cases](references/cases.md). Isolate the smallest input that breaks
+access to information or actions.
 
-## Design decisions
+Try affected actions in the rendered view, including relevant widths and
+access needs. Report observed impact and unverified states separately from
+aesthetic suggestions. Review or testing alone leaves the interface unchanged.
+After an authorized fix, replay the failure and affected adjacent states.
 
-- **Primary task.** Establish action and information needs before choosing a
-  layout. Inspect relevant screens, content, and guidance selectively; report
-  omissions and recover necessary detail before drawing conclusions.
-- **Relationships.** Group by task role: peers, label/value, state/action, sequence, or
-  claim/qualification. Keep labels and qualifications with what they describe.
-  Use these relationships for grouping, order, density, and navigation; charts
-  and metrics need a defined question or meaning.
-- **Hierarchy.** Locate next action, current state, and decisive facts in the rendered view.
-  When uniform styling obscures roles, regroup, label, reorder, or change emphasis;
-  swapping separators alone cannot repair the relationship. Compact metadata and
-  equal-weight peers can be valid. Preserve product identity; judge cards,
-  gradients, icons, and minimal layouts by concrete usability effects.
-- **Reachability.** Design empty, loading, error, success, and unavailable states with useful
-  explanation or recovery. Avoid adding states or controls without a current need.
-- **Identity.** Resolve product character from screens, tokens, assets, or a voice sample.
-  Carry those cues into the changed surface; explain departures tied to a user task.
-  Label proposed cues as design choices when identity evidence is absent.
-
-## Verify and report
-
-Inspect the rendered result when a browser or preview is available. Exercise the
-affected actions and relevant states, including narrow and intermediate widths.
-Reuse project tooling; report unavailable runtime access and untested interactions.
-Source inspection or a static screenshot cannot establish functional completeness.
-
-Review findings identify the element, concrete effect, and supported improvement.
-Separate functional defects from optional aesthetic recommendations. For edits,
-report the resulting behavior, checks actually performed, and material gaps.
-Use sufficient existing checks; stylistic choices do not need literal-presence tests.
-
-## Saved records
-
-Save only when requested or needed by this workflow. User/project paths take
-precedence; default: `<project-root>/.agents/artifacts/<run-id>/<skill-name>/`.
-Use a UTC timestamp plus unique suffix for a new run; reuse an explicitly shared ID.
-Add a short `summary.md` linking raw evidence when useful. Preserve existing files
-unless updating them was requested. Return exact paths; commit or publish records
-only when requested. Disposable command files use OS temp.
+Save records only when requested or needed. Use the specified path or
+`<project-root>/.agents/artifacts/<run-id>/<skill-name>/` (UTC timestamp plus
+unique suffix or a supplied ID). Never overwrite, commit, or publish records unasked.

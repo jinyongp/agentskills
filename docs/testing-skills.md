@@ -1,20 +1,17 @@
 # Choose a testing skill
 
-Choose by the work requested. Each skill works independently; loading the entire
-set is unnecessary. Reuse existing checks when sufficient. Adding no new test is
-a valid outcome.
+| Goal | Skill |
+| --- | --- |
+| Assess coverage, suggest cases or add tests | [test](../skills/workflow/test/SKILL.md) |
+| Fix flaky tests or cut suite costs while preserving failure detection | [test-maintenance](../skills/workflow/test-maintenance/SKILL.md) |
+| Run existing checks, prepare manual QA or assess completion | [verify](../skills/workflow/verify/SKILL.md) |
 
-| Skill | Use when | Required justification |
-| --- | --- | --- |
-| [test](../skills/workflow/test/SKILL.md) | Decide whether and where to add coverage | A named failure, an observable contract, and a meaningful coverage gap |
-| [test-integration](../skills/workflow/test-integration/SKILL.md) | Exercise a real dependency or module boundary | Evidence that isolated/static checks cannot supply |
-| [test-maintenance](../skills/workflow/test-maintenance/SKILL.md) | Audit or improve existing tests | A concrete maintenance cost and preserved failure detection |
-| [test-unit](../skills/workflow/test-unit/SKILL.md) | Check isolated calculations, decisions, or state transitions | An uncovered logic failure at a stable interface |
-| [test-contract](../skills/workflow/test-contract/SKILL.md) | Verify consumer/provider compatibility | Independently justified expectations and provider conformance |
-| [test-e2e](../skills/workflow/test-e2e/SKILL.md) | Exercise a critical journey from the actual entrypoint | A user outcome whose failure cheaper checks cannot expose |
-| [test-property](../skills/workflow/test-property/SKILL.md) | Explore generated inputs or state transitions | An independently justified invariant and meaningful domain |
+You can ask `test` for a specific technique or describe the risk. For example,
+a calculation may need a unit test, a database write an integration test,
+and a file download an end-to-end test. Contract tests check compatibility
+between a provider and its consumers. Property-based tests explore a rule
+across generated inputs. If existing checks already catch the failure, reuse them.
 
-Property testing is a technique that can use unit or integration boundaries.
-Contract testing focuses on compatibility rather than a required execution layer.
+Ask for execution as well if you want the proposed checks to run.
 
 [Back to the collection](../README.md#testing-workflows)

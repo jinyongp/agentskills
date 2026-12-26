@@ -22,3 +22,15 @@ authorization scope. The bundled LICENSE retains upstream copyright and permissi
 2026-11-23: baseline preservation guidance adapts Lauren Tan's pstack
 [visual-parity playbook](https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/poteto-mode/playbooks/visual-parity.md)
 (MIT) and follows the project's capture environment and comparison tolerance.
+
+## Manual QA and change inspection
+
+The original QA checklist instructions were written by jinyongp on 2026-10-15
+and distributed under MIT. The public
+[Unlearn workflow overview](https://github.com/unlearndev/skills/tree/4fd5a1f491e81a8800722f3f6d95cc992999e358)
+informed the choice of task roles. That revision did not declare a license.
+No Unlearn instructions, templates, scripts, or assets are included.
+
+The bundled change inspector is reused unchanged from this repository's
+MIT-licensed code-review skill. The applicable copyright and permission
+notices are retained in LICENSE. No sibling skill is needed at runtime.

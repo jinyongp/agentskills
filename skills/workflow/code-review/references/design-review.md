@@ -1,31 +1,19 @@
 # Review completeness and design cost
 
-- Establish accepted behavior before judging a shortcut. Show the actual user/caller
-  path that loses output, compatibility, access or recovery. An authorized prototype
-  has different completion criteria from a production feature.
-  Recover agreed shortcuts and their rationale from current decisions or handoffs.
-  An intentional supported subset is not a missing feature. Unknown intent needs
-  clarification when it changes the recommendation; keep new capabilities separate.
-- For extra abstractions, dependencies or configuration, identify responsibilities
-  and concrete costs: duplicated state, coupling, extra setup, ownership or parallel
-  changes. Counted files/lines and hypothetical scale do not establish a problem.
-- A single-use wrapper can correctly own cleanup; a library can cover real platform
-  gaps. Assess the simplest viable alternative against the same requirements before
-  recommending removal. Preserve required behavior and useful existing checks.
-- Missing behavior is a defect when backed by a trigger and violated contract.
-  Maintenance concerns without behavioral failure belong in distinct engineering
-  observations, with evidence and a proportionate recommendation. Avoid inflating
-  their severity or reporting personal preferences as defects.
-- A valid complete design may deserve no finding. Review both extremes without
-  requiring an issue, a redesign, a new dependency or a new test in every patch.
+For a shortcut, trace the user or caller path that loses required behavior,
+access, compatibility, or recovery. Respect the limits of an agreed prototype
+or supported subset.
 
-When a wrapper or module is hard to use, inspect what callers must know: sequencing,
-configuration, error handling and invariants as well as method signatures. Propose
-consolidation only when it removes demonstrated caller coordination or duplicated
-responsibility; a shorter interface or fewer files alone does not establish benefit.
-One implementation can justify a boundary that owns cleanup or protects a contract.
+Check for reachable harm such as unintended data loss or cross-account
+access even in a limited implementation. If a missing requirement changes
+whether a fix is appropriate, clarify it while reviewing unaffected areas.
 
-When moving tests to a more stable public interface, map existing meaningful cases
-to replacement coverage first. Remove duplicated implementation-coupled checks only
-after the behavior they protected remains observable. An outer test passing does not
-justify deleting distinct lower-level cases it never exercises.
+For extra structure, identify the work it creates or removes for callers,
+such as coordinating state, configuration, cleanup, or error handling. Compare
+a simpler alternative under the same constraints. A wrapper can own cleanup
+with one caller. A package may cover a real platform gap. Recommend a change
+only for a demonstrated cost or failure.
+
+Before recommending fewer tests, check that each distinct behavior remains
+observable through the replacement. Passing an outer test does not establish
+that it exercised a lower-level failure.

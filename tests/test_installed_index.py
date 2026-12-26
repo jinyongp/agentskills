@@ -19,7 +19,7 @@ class InstalledIndexTests(unittest.TestCase):
             shutil.copytree(ROOT / "templates", root / "templates")
             shutil.copytree(ROOT / "lib", root / "lib")
             shutil.copyfile(ROOT / "LICENSE", root / "LICENSE")
-            names = ["spec-generator", "plan", "code-review", "review-loop", "custom"]
+            names = ["spec-generator", "plan", "code-review", "verify", "custom"]
             category = root / "skills/workflow"
             category.mkdir(parents=True)
             (category / "README.md").write_text("\n".join(f"- [{name}]({name}/SKILL.md) — Task {name}." for name in names))

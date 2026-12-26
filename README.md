@@ -14,7 +14,7 @@ you need, with optional shared working rules.
 Requirements:
 
 - **Installer:** Node.js 22.20+ and npm. No uv or Python required for installation.
-- **Example below:** Codex and Python 3.11+ for the `survey` skill's helper.
+- **Example below:** Codex. The optional `survey` helper needs Python 3.11+.
 - **PowerShell:** use `npx.cmd` in place of `npx`; see [Native Windows](#native-windows).
 
 ### 1. Install one skill
@@ -57,27 +57,22 @@ Each category links to its complete skill catalog and installation commands.
 
 | Category | Choose for | Skills |
 | --- | --- | --- |
-| [workflow](skills/workflow/README.md) | Planning, implementation, review, debugging, testing, and research | 40 |
-| [frontend](skills/frontend/README.md) | UI, accessibility, responsive layouts, and motion | 16 |
-| [git](skills/git/README.md) | Ignore rules, commits, branches, synchronization, conflicts, PRs, and worktrees | 7 |
-| [writing](skills/writing/README.md) | Documentation, drafting, editing, summaries, and conversation styles | 10 |
+| [workflow](skills/workflow/README.md) | Planning, implementation, review, debugging, testing, and research | 26 |
+| [frontend](skills/frontend/README.md) | UI, accessibility, responsive layouts, and motion | 10 |
+| [git](skills/git/README.md) | Ignore rules, commits, branches, synchronization, conflicts, PRs, and worktrees | 6 |
+| [writing](skills/writing/README.md) | Documentation, drafting, editing, summaries, and conversation styles | 6 |
 | [tooling](skills/tooling/README.md) | Skill selection, skill review, and development tool operation | 2 |
 
-Choose by the task you need done; skills work independently. For example,
-`code-review` reports defects, `review-loop` reviews and fixes, and `verify` runs
-checks and reports evidence. Skills follow the
+The 50 skills work independently. For example, `code-review` reports defects
+by default and fixes them only on request. Use `verify` to run checks or assess
+readiness from existing evidence. Skills follow the
 [Agent Skills specification](https://agentskills.io/specification).
 
-The CLI automatically creates an `index` skill from the skills actually installed
-in the selected scope. It starts with task decisions that distinguish intended
-outcomes and permissions, then points to exact skill paths. Domain, platform,
-language, and delivery guidance can be added when needed; workflows are not a
-mandatory sequence. Full category catalogs remain available as a fallback.
-Installation, updates, and removal refresh it automatically;
-there is no separate index installation or generation command. Partial skill
-selections are supported, and uninstalled skills do not appear in the index.
-Shared rules direct agents to read it before choosing the applicable instructions.
-This is an instruction to the agent, not a host-enforced automatic-load guarantee.
+With the shared rules, agents can read a matching skill directly. When the
+choice or path is unclear, the `index` skill lists alternatives by task and
+permission, with category catalogs as a fallback. The CLI automatically
+refreshes it on installation, update and removal. It lists only skills
+installed in that scope. The host controls which instructions it loads.
 
 ## Manage installations
 
@@ -104,6 +99,8 @@ npx @jinyongp/agentskills@latest update
 Older installation records have no catalog history. Their first unrestricted
 update includes all missing bundled skills and records the current catalog.
 Use `--skill NAME ...` to update only specific installed skills.
+The bundled installer migrates [merged skill names](docs/installation.md#merged-skill-names)
+automatically, including skills installed individually.
 
 ### Inspect installations
 
@@ -141,8 +138,8 @@ storage paths, shared rules, migration, and recovery.
 
 - **Linux / WSL:** agent connections use relative symlinks.
 - **Native Windows 11:** writable local NTFS; connections use directory junctions.
-- **Skill helpers:** Python helpers need Python 3.11+. The optional `verify`, `debug`,
-  and `ci-fix` runners need POSIX process groups; on native Windows, use the project's
+- **Skill helpers:** Python helpers need Python 3.11+. The optional `verify` and
+  `debug` runners need POSIX process groups. On native Windows, use the project's
   command directly or run those helpers in WSL.
 
 ### Native Windows
@@ -180,9 +177,9 @@ The bundled installer does not adopt skills owned by another tool.
 
 ## Testing workflows
 
-Start with `test` to assess whether coverage is needed. Use a specialized skill when
-the task calls for a specific boundary or technique. The
-[testing skill guide](docs/testing-skills.md) compares all seven choices.
+Use `test` to assess coverage or write tests, `test-maintenance` to improve an
+existing suite, and `verify` to run checks. See the
+[testing skill guide](docs/testing-skills.md) for examples.
 
 ## Saved task records
 

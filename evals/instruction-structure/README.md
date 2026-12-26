@@ -1,6 +1,54 @@
 # Instruction structure evaluation
 
-## Latest parallel review loop
+## Consolidation to 50 skills, 2026-12-26
+
+The 25 [former names](../../docs/installation.md#merged-skill-names) now share
+16 existing entrypoints. The collection has 49 task skills and one index.
+The bodies total 70,663 characters using the same measure as the earlier
+75-skill review below. This count excludes references and scripts.
+
+Two agents read the consolidated skills with synthetic evidence. One explained
+an existing CSV option without proposing work, then turned an agreed request
+timeout into a short checklist and left the unspecified duration open. The
+other identified a removed access check during review and judged the change
+unready despite passing tests for permitted accounts. Both exercises were
+read-only and used the named skills. They do not measure automatic selection.
+
+In an isolated Linux project, complete Codex and Claude installations from
+`v0.6.0` upgraded from 75 to 50 skills using the locally packed candidate.
+The shared rules and 217 task files matched the source. Both index routes and
+catalogs resolved all 49 tasks. No retired directories or connections remained.
+In a separate temporary home, a global Codex installation with only the 25
+former task skills migrated to the 16 replacements and kept the generated
+index. A second update reported no changes in either scope.
+
+## Simplification of 75 skills, 2026-12-26
+
+Working tree based on `c845e34`, Linux/WSL. The shared rules now use a known
+skill directly. The index helps resolve ambiguity. Review covered all entrypoints
+and the affected references, including the installer template. The 75 bodies
+total 95,272 characters, down from 271,615 using the repository validator's
+body definition. This measures text size only.
+
+Independent agents received the selected local skill and synthetic inputs
+without the expected answers. The parent checked their responses against the
+supplied contracts. These were read-only exercises with simulated project facts.
+
+| Request and supplied condition | Observed decision |
+| --- | --- |
+| Plan a zero-stock view already covered by a deployed, tested filter | Explained the existing filter and proposed no work. |
+| Plan an organizer-only roster CSV from a paged, more broadly readable API | Reused server authorization and export helpers, included all pages, excluded email, and checked denial and partial failure. |
+| Review a change allowing size 10 on send but rejecting it on receipt | Identified the receiver's boundary regression and stayed within review scope. |
+| Rewrite one README sentence without changing any setup or usage claims | Returned the sentence without requiring an installation check. |
+| Commit a staged change with a failed required test | Withheld the commit and preserved staging in the proposed response. |
+
+An isolated full installation for Codex and Claude preserved all task files,
+the shared rules and the paths for all 74 task skills. An unchanged update was
+idempotent. The three installed command runners each recovered a three-page log
+from offset zero. These checks do not establish implicit selection, performance
+gains, or agent behavior for the remaining tasks.
+
+## Earlier parallel review loop
 
 Seven parallel workers reviewed all 69 skills and the six supporting instruction
 files. Two conditions were restored: access throughout native motion and the
@@ -12,7 +60,7 @@ This follow-up is static instruction/resource review. The original representativ
 task outputs below remain evidence for their own recorded bytes; the loop did not
 execute every skill workflow or establish comparative benefit.
 
-## Current coverage
+## October 2026 coverage
 
 - Date: 2026-10-22. Baseline: `db383f973b51a731d94f8d66a8ae50a79dfab624`.
   Candidate: the working-tree restructuring of all 69 distributed skills, related

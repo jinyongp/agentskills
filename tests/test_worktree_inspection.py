@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-HELPER = Path(__file__).resolve().parents[1] / 'skills/git/git-worktree/scripts/inspect_worktrees.py'
+HELPER = Path(__file__).resolve().parents[1] / 'skills/git/git-branch/scripts/inspect_worktrees.py'
 
 
 class WorktreeInspectionTests(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 This repository distributes standalone Agent Skills through its bundled CLI and the skills CLI.
 
-- Before a new substantive task, read `skills/tooling/index/SKILL.md`, follow the matching task decision route or catalog fallback, and read the applicable skills before starting work. Reuse loaded instructions during the same task; reconsider selection when scope changes.
+- Read requested or clearly applicable skills directly. Use `skills/tooling/index/SKILL.md` when selection is unclear. Reuse loaded instructions while the scope holds.
 - Write all documentation, skill instructions, references, catalogs, and evaluation notes in English.
 - Keep installable skills at `skills/<category>/<skill-name>/SKILL.md`.
 - Keep skill names unique across the repository and equal to their directory names.

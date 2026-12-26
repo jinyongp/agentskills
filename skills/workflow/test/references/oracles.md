@@ -1,24 +1,14 @@
 # Independent expectations
 
-Read when code and tests reuse generated assumptions or a result lacks a justified oracle.
+Read the implementation to find reachable inputs. Derive the expected outcome
+separately from a requirement, consumer agreement, or worked example. Another
+agent can repeat the same faulty assumption. The basis for the expectation
+matters more than who wrote the test or when.
 
-- Ground expected behavior in the user's requirements, supported contracts or an
-  independently checked example. A generated implementation, its summary and its
-  current output share assumptions; agreement among them does not establish correctness.
-- Read code to find interfaces and reachable failures, while separately deriving
-  what should happen. Resolve consequential missing semantics rather than inventing
-  expected values. Tests may follow implementation if their expectations stay grounded.
-  Recover agreed omissions from decisions and handoffs. A test must not turn an
-  optional capability into a required one, or force expansion of a scoped prototype.
-- A separate session, agent or model can repeat the same mistake. Distinct authors
-  do not by themselves establish independence; identify the expectation's evidence.
-- For a material detection gap, use the reported faulty state or a targeted wrong
-  implementation to confirm the check rejects the named failure, and a valid case
-  to confirm it preserves legitimate behavior. Reuse existing evidence when sufficient;
-  exhaustive mutation testing and extra permanent tests are not required.
-- Investigate agreement between broken code and passing tests. Preserve the intended
-  contract rather than weakening assertions to match the implementation.
+If the contract leaves a choice open, allow valid alternatives. Resolve missing
+policy before asserting it. Keep deferred work out of the test. If a faulty
+implementation passes, check whether the assertion rejects the reported fault
+and accepts a valid case before adding coverage.
 
-Evidence: [On the risk of coding before testing (2026)](https://arxiv.org/abs/2607.05139)
-studies fault propagation across generated code and tests. Its benchmark results
-motivate checking oracle independence, not a mandatory test-first workflow.
+[On the risk of coding before testing (2026)](https://arxiv.org/abs/2607.05139)
+studies how errors propagate between generated code and tests.

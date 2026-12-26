@@ -18,3 +18,14 @@ the task discussion; no upstream instructions or resources were incorporated.
 and [interrogate](https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/interrogate/SKILL.md)
 (MIT). The adaptation retains source-based findings and scopes delegation
 separately. The bundled LICENSE retains upstream copyright and permission.
+
+The review map is original work by jinyongp, written on 2026-10-15 under MIT.
+The public [Unlearn workflow overview](https://github.com/unlearndev/skills/tree/4fd5a1f491e81a8800722f3f6d95cc992999e358)
+informed the choice of roles. No upstream instructions, templates, scripts
+or assets were copied from that revision, which did not declare a license.
+
+The review and repair workflow draws inspiration from
+[Superpowers receiving-code-review](https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md)
+and [Q00/ouroboros](https://github.com/Q00/ouroboros/tree/0df5b9893897dc28f1597235e586df60b15f319d/skills)
+(both MIT). The guidance on feedback, scope, evidence and retries was written
+independently. No upstream execution engine or integration is bundled.

@@ -1,6 +1,6 @@
 ---
 name: index
-description: Select installed skills by task, scope, and needed expertise through decision routes with exact local paths.
+description: Find an installed skill when the right workflow or its path is unclear.
 license: MIT
 metadata:
   author: jinyongp
@@ -10,28 +10,12 @@ metadata:
 
 # Index
 
-Choose instructions for the requested outcome and permission, not a category or
-keyword alone. Acknowledgments need no selection. This index covers CLI-managed
-skills in this scope; consider other available skill metadata when relevant.
+Read a known skill directly. Otherwise use the matching route to choose by
+outcome and permission. Add another skill only for a distinct need.
 
-## Core rules
-
-- **Choose narrowly.** Prefer the workflow that covers the task. Add domain,
-  platform, language, or delivery guidance only when needed; do not load a generic
-  workflow alongside a specialist that already covers the work. Conversation
-  language alone does not trigger a writing skill. Honor explicitly requested skills.
-- **Read before acting.** Summaries are not instructions. Read selected SKILL.md
-  files; report missing required skills without installing them unasked.
-- **Keep permission boundaries.** Review, planning, and measurement do not authorize
-  edits, publication, or deployment. Reuse guidance; reconsider when scope changes.
-
-## Select and load
-
-1. **Find the route.** Read the matching decision route below. Choices are alternatives, not a required
-   workflow sequence. Follow continuation pages if needed; use the full catalog
-   when no choice fits. A partial page cannot prove no applicable skill exists.
-2. **Resolve installed paths.** Resolve every listed path against
-   `metadata.catalog-base`, not a symlink/junction directory.
+Resolve paths from `metadata.catalog-base`, even through a symlink or junction.
+Read the selected `SKILL.md`. If no choice fits, follow remaining pages or
+check the catalog and other available skills. Never install missing skills unasked.
 
 ## Choose by task
 
@@ -41,15 +25,6 @@ skills in this scope; consider other available skill metadata when relevant.
 
 {{catalog}}
 
-Routes and catalog pages stay within 2,500 characters, with counts and continuation
-paths. The CLI regenerates them after installation changes; do not edit generated
-files. Mention selection only when useful, without a separate routine report.
-
-## Saved records
-
-Save only when requested or needed by this workflow. User/project paths take
-precedence; default: `<project-root>/.agents/artifacts/<run-id>/<skill-name>/`.
-Use a UTC timestamp plus unique suffix for a new run; reuse an explicitly shared ID.
-Add a short `summary.md` linking raw evidence when useful. Preserve existing files
-unless updating them was requested. Return exact paths; commit or publish records
-only when requested. Disposable command files use OS temp.
+Save records only when requested or needed. Use the specified path or
+`<project-root>/.agents/artifacts/<run-id>/<skill-name>/` (UTC timestamp plus
+unique suffix or a supplied ID). Never overwrite, commit, or publish records unasked.

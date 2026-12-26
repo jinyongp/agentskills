@@ -1,28 +1,16 @@
 # HTTP API rules
 
-Read for HTTP design or review; follow only sections relevant to the operation.
-Use resource-oriented HTTP as the default for new contracts. Naming, envelopes,
-pagination style, and version placement are design choices: follow established
-conventions and explain consequential exceptions. Method and status meanings are
-protocol constraints. Do not silently change a supported legacy contract to improve
-style; identify violations and their consumer impact before proposing migration.
+Apply only the sections relevant to the operation. Respect method and status
+semantics. Keep established naming and response shapes for supported consumers.
 
 ## Resources and routes
 
-- Name resources with domain nouns; default collections to plural paths such as
-  `/invoices/{invoiceId}`. Keep casing and separators consistent. Avoid database
-  table names or CRUD verbs such as `/getInvoice` in new resource routes.
-- Nest for actual ownership or scoped identity, not every database relationship.
-  Choose a canonical resource URI; keep identity stable when mutable labels change.
-- Put resource identity in paths, selection/filter/sort/page controls in queries,
-  and structured write data in bodies. Do not depend on GET request bodies. Keep
-  credentials and sensitive values out of URLs, which may reach logs and history.
-- Model a domain transition as a resource when it has useful identity or lifecycle
-  (for example, `POST /invoices/{id}/cancellations`). Otherwise a documented POST
-  action can fit; do not force every action into an arbitrary field update.
-  Specify allowed source states, effects, duplicate calls, and invalid transitions.
-- Requests must carry the context needed to interpret them; avoid hidden workflow
-  state that makes identical requests depend on an undocumented prior call.
+- Use stable resource identities such as `/invoices/{id}`. Nest for ownership or
+  scoped identity. Put filters and pagination in queries and writes in bodies.
+  Avoid GET bodies and keep secrets out of URLs, logs and history.
+- A transition with its own identity or lifecycle can be a resource, such as
+  `POST /invoices/{id}/cancellations`. Otherwise an explicit POST action can fit.
+  Define allowed states, effects and behavior on duplicate or invalid requests.
 
 ## Methods and write semantics
 
@@ -42,11 +30,9 @@ or an existing revision contract. State how clients recover after conflicts.
 
 ## Responses and errors
 
-- Choose status from the actual outcome: 200 for success with content, 201 for
-  creation, 202 for accepted unfinished work, 204 for success without content.
-  Default creation responses to a canonical Location and useful representation;
-  document alternatives. A 204 response has no content. A 202 response must explain
-  how completion is observed when the caller needs that outcome.
+- Use 200 for success with content, 201 for creation (usually with Location),
+  202 for unfinished work and 204 for success without content. For 202, explain
+  how to observe completion if callers need the outcome.
 - Return an empty collection as a successful list response with an empty result,
   not a missing-resource error. Distinguish a missing parent or individual resource.
 - Separate malformed requests (400), absent/invalid credentials (401, with an
@@ -68,8 +54,7 @@ or an existing revision contract. State how clients recover after conflicts.
 
 ## Representations and validation
 
-- Declare request/response media types and actual negotiation behavior. Keep field
-  naming and collection envelopes consistent; do not mandate an envelope everywhere.
+- Declare media types and negotiation behavior.
 - Specify required, writable, read-only, nullable, defaulted, and clearable fields.
   Define types, ranges, string/collection bounds, enum handling, and cross-field
   rules from domain requirements. Reject or explicitly ignore unknown fields;
@@ -83,33 +68,17 @@ or an existing revision contract. State how clients recover after conflicts.
 
 ## Lists, retries, and caching
 
-- For list operations, define supported filters, operators, sort directions, and
-  handling of invalid parameters. Use deterministic ordering with a tie-breaker.
-  When pagination is needed, specify default/maximum limits, invalid-limit behavior,
-  next-page detection, terminal pages, and cursor expiry or invalidity where applicable.
-  Choose cursor or offset from traversal needs; do not invent page sizes or exact total counts.
-- For paginated lists, state consistency under inserts/deletes and how selection
-  binds to continuation state. Empty results and exhausted pages need predictable
-  shapes. Treat cursors
-  as opaque to clients; a cursor never substitutes for authorization.
-- For retryable writes, establish whether operation idempotence provides sufficient
-  recovery. When using deduplication keys, define scope, payload mismatch, concurrent
-  duplicates, retention, and lost-response recovery using the operation guidance.
-  Retry-After can guide timing; it does not make a non-idempotent write safe.
+- Define supported filters and ordering, including invalid parameters. If paging
+  is needed, choose cursor or offset for the traversal. Define stable tie-breaking,
+  limits, the final page and behavior under concurrent changes. Bind opaque cursors
+  to the selection, handle invalid or expired cursors and recheck authorization.
+- Check whether idempotence suffices before adding deduplication keys.
+  Retry-After guides timing but cannot make a non-idempotent write safe.
 - Choose explicit cache policy where freshness or confidentiality matters. Separate
   private reuse, shared caching, and no-store; no-cache permits storage with
   revalidation. Include relevant Vary dimensions for negotiated representations.
   Do not allow shared caches to mix user/tenant responses. If conditional reads
   are supported, define validators and 304 responses without content.
-
-## Contract checks
-
-For each selected operation, make method/path, authorization, input constraints,
-success status/body/headers, relevant failures, and retry semantics inspectable in
-the project's schema or examples. Review meaningful boundaries: empty versus
-missing, omitted versus null, stale updates, duplicate writes, and page traversal
-where supported. Reuse existing checks; do not require every feature or a new test
-for every rule. Check evolution with the compatibility guidance.
 
 ## Technical sources
 

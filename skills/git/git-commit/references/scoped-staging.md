@@ -5,8 +5,8 @@ An ordinary commit consumes the whole index. Inspect both index and worktree fir
 
 For clearly separate paths:
 
-1. Save `git diff --cached --binary -- <excluded-paths>` outside the worktree;
-   preserve exact paths, staged diff, and affected working-file contents.
+1. Save `git --literal-pathspecs diff --cached --binary -- <excluded-paths>` outside the worktree.
+   Preserve exact paths, staged diff, and affected working-file contents.
 2. With an existing HEAD, temporarily unstage only those paths with
    `git --literal-pathspecs restore --staged -- <paths>`.
    Before the first commit, HEAD does not exist. Create an empty tree with

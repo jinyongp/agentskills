@@ -82,8 +82,8 @@ class CheckExecutionTests(unittest.TestCase):
         self.assertEqual(self.call('--unknown-' + 'x' * 10000)[0], 2)
 
 
-class CiCaptureTests(CheckExecutionTests):
-    helper = HELPER.parents[2] / 'ci-fix/scripts/capture.py'
+class DebugCaptureTests(CheckExecutionTests):
+    helper = HELPER.parents[2] / 'debug/scripts/reproduce.py'
 
 
 if __name__ == '__main__':

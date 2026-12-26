@@ -164,47 +164,19 @@ limiting repeated review to changed effects and invalidated evidence.
 
 ## Writing instructions for agents
 
-**Put the task's decisive rules first.** Open with the intended result, then the
-decisions and boundaries most likely to change the work. Give each important rule
-a short, meaningful bold label. Use headings that fit the task; a shared sequence
-of Scope, Procedure, and Result is not required.
+Start with the requested outcome. Keep a rule if it changes a decision, prevents
+a concrete failure, or protects a boundary. Remove routine narration and repeated
+deliverables. A small task can end as soon as existing behavior or evidence
+satisfies it. Require a sequence, tool or approval only when the task depends on it.
 
-**Keep meaning intact when shortening.** Keep each rule's trigger, action, reason,
-and applicable exception together. Preserve negation, quantities, uncertainty,
-authorization, and failure behavior. Split crowded sentences before deleting
-qualifications. Do not impose fragmentary grammar or a shorter length as a goal.
+Keep conditions, exceptions and consequences together. Preserve permissions,
+negation, quantities, uncertainty and recovery limits. State when to read each
+local reference. Keep essential constraints in the skill itself so it works
+alone. Remove obsolete advice instead of moving it into another file.
 
-**Select context for its recipient.** Keep details that change a decision or make
-evidence interpretable. Replace incidental internal names with their roles or omit
-them. Preserve exact identifiers in source-bound evidence and actual reproductions;
-do not present a generalized command as one that was executed.
-
-**Check decisions, not decoration.** Compare old and new rules for lost conditions
-and test representative tasks with independent expectations. Headings, bold text,
-format passes, and fewer characters do not establish improved behavior. Keep
-essential rules in each installable skill; do not require a shared runtime guide.
-
-For each description or reference link, name the task or decision that should
-trigger it. List genuinely different branches, not multiple synonyms for one task.
-Keep guidance needed on every branch in SKILL.md; load substantial branch-specific
-detail through a local reference with its reading condition beside the link.
-
-Group a rule with its definition, applicable exception, and resulting action so a
-reader need not assemble the decision from scattered sections. State completion
-as observable evidence within the requested scope. Sharpen an unclear criterion
-before adding another phase, skill, agent, or approval gate.
-
-Prefer a source pointer for cheap repository lookups such as commands, versions,
-or current paths. Retain local copies of essential boundaries when standalone
-installation needs them; single-source maintenance must not create a runtime
-dependency on another skill or this repository's instructions.
-
-When pruning guidance, identify the behavior it should change and review a case
-needing it alongside a legitimate alternative. Non-use in one session does not
-prove a rule is redundant. Measure behavioral claims with realistic runs before
-claiming a benefit from terminology, wording, or deletion; format checks alone
-cannot establish effectiveness. Express current choices directly while preserving
-necessary safety, data and compatibility constraints.
+When simplifying, check a case that needs the safeguard and another that can
+take a shorter path. Compare outcomes with independent expectations. Fewer
+characters and a format pass do not establish better behavior.
 
 ## Tool selection
 
@@ -361,6 +333,8 @@ its findings complement format and installation checks.
 Refine the catalog descriptions added by the preparation command.
 When renaming, moving, or removing skills, update root and category catalog links
 and installation commands. Preserve third-party licenses and copyright notices.
+For merges, update `lib/skill-merges.json` and the
+[installation guide](docs/installation.md#merged-skill-names).
 
 Keep source attribution, upstream license declarations, and adaptation history in
 each skill's `LICENSE` and `NOTICE.md`, so standalone installation retains them.

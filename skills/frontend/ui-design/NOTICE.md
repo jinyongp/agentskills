@@ -20,3 +20,7 @@ The bundled LICENSE retains both upstream copyrights and the MIT permission noti
 This 2026-10-06 adaptation keeps contextual defaults, spatial continuity, material
 legibility, and type decisions in a conditional reference. No private course files
 or Apple talk transcripts were copied; the source is Emil's MIT-licensed summary.
+
+Content stress cases also adapt `skills/break-ui/SKILL.md` and
+`skills/break-ui/CATALOG.md` from that Emil Kowalski revision (MIT), adapted
+on 2026-10-06 for realistic content boundaries, reusable previews and scoped fixes.
