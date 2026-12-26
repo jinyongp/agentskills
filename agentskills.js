@@ -8,6 +8,7 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const readline = require('node:readline/promises');
 const { renderInstalledIndex } = require('./lib/installed-index');
+const MERGES = new Map(Object.entries(require('./lib/skill-merges.json')));
 
 const ROOT = __dirname;
 const PACKAGE = require('./package.json');
@@ -45,9 +46,9 @@ const EDIT_OPTIONS = Object.keys(OPTIONS);
 const COMMANDS = {
   add: { description: 'Install selected skills and shared rules; prompt for unspecified choices.', options: EDIT_OPTIONS, mutates: true, defaultYes: true, selection: 'catalog', requiresAgent: true,
     examples: ctx => [{}, { agent: ctx.agents[0], names: ctx.skills.slice(0, 2), yes: true }, { agent: ctx.agents.at(-1), global: true, rulesOnly: true, yes: true }] },
-  update: { description: 'Refresh installed skills and automatically include newly bundled skills.', options: EDIT_OPTIONS, mutates: true, defaultYes: true, selection: 'installed', discoversSkills: true,
+  update: { description: 'Refresh installed skills, migrate merged names and include newly bundled skills.', options: EDIT_OPTIONS, mutates: true, defaultYes: true, selection: 'installed', discoversSkills: true,
     examples: ctx => [{}, { global: true, yes: true }, { names: ctx.skills.slice(0, 1), noRules: true, yes: true }] },
-  remove: { description: 'Remove recorded skills and rules; no selection means all in this scope.', options: EDIT_OPTIONS, mutates: true, defaultYes: false, selection: 'installed', removes: true,
+  remove: { description: 'Remove recorded skills and rules; no selection means all in this scope.', options: EDIT_OPTIONS, mutates: true, defaultYes: false, selection: 'installed', removes: true, allowMissing: true,
     examples: ctx => [{ names: ctx.skills.slice(0, 1), noRules: true }, { global: true }] },
   list: { description: 'Show available skills and recorded installations in this scope.', options: [...SCOPE_OPTIONS, 'help'], mutates: false,
     examples: ctx => [{}, { global: true, agent: ctx.agents[0] }] },
@@ -69,7 +70,8 @@ function preview(scope, base, operations, unchanged) {
   if (skills.length) {
     lines.push('', `Shared skills: ${path.join(base, SCOPES[scope].skills)}`);
     for (const action of ['add', 'update', 'migrate', 'connect', 'disconnect', 'remove']) {
-      const names = operations.filter(item => item.kind === 'skill' && item.action === action).map(item => item.name);
+      const names = operations.filter(item => item.kind === 'skill' && item.action === action)
+        .map(item => item.mergedInto ? `${item.name} -> ${item.mergedInto}` : item.name);
       if (!names.length) continue;
       const label = `${action[0].toUpperCase()}${action.slice(1)} (${names.length}):`;
       let row = `  ${label}`;
@@ -392,7 +394,8 @@ function skillOperation(base, scope, state, name, selected, definition, availabl
   const initial = describe(base, sharedRelative);
   if (initial && !sharedFiles && !legacyNative) fail(`Existing unowned skill: ${shared}; left untouched`);
   if (initial && (initial.link !== undefined || !equalFiles(initial.files, sharedFiles || state.agents[legacyNative].legacy[name]))) fail(`Locally modified skill: ${shared}; left untouched`);
-  if (!initial && (sharedFiles || legacyNative) && !definition.removes && !definition.generated) fail(`Installed skill is missing: ${shared}; restore it or remove its record first`);
+  const allowMissing = definition.allowMissing || definition.generated;
+  if (!initial && (sharedFiles || legacyNative) && !allowMissing) fail(`Installed skill is missing: ${shared}; restore it or remove its record first`);
   const inspected = new Map([[sharedRelative, initial]]);
   for (const agent of participants) {
     const relative = `${AGENTS[agent][scope].skills}/${name}`;
@@ -404,7 +407,7 @@ function skillOperation(base, scope, state, name, selected, definition, availabl
     if (!owned && current) fail(`Existing unowned skill: ${path.join(base, relative)}; left untouched`);
     if (legacy && current && (current.link !== undefined || !equalFiles(current.files, state.agents[agent].legacy[name]))) fail(`Locally modified skill: ${path.join(base, relative)}; left untouched`);
     if (owned && !legacy && current && (current.link === undefined || !sameConnection(path.join(base, relative), current.link, shared))) fail(`Changed skill connection: ${path.join(base, relative)}; left untouched`);
-    if (owned && !current && !definition.removes && !definition.generated) fail(`Installed connection is missing: ${path.join(base, relative)}; restore it or remove its record first`);
+    if (owned && !current && !allowMissing) fail(`Installed connection is missing: ${path.join(base, relative)}; restore it or remove its record first`);
   }
   if (!definition.removes && !Object.hasOwn(available, name)) fail(`Skill no longer bundled: ${name}; remove explicitly`);
   const generatedFiles = available[name]?.files;
@@ -606,13 +609,18 @@ async function main() {
       const targets = opts.agent ? [opts.agent] : Object.keys(state.agents);
       if (!targets.length) fail(`No recorded installations at ${stateFile}. Use ${commandLine('add')} first, or select the installed scope with ${flag('global')} or ${flag('project')}.`);
       const operations = [], inspections = [], unchanged = [];
-      const requested = [...new Set(opts.names)];
+      // Add and update select the current skill. Removal only accepts exact recorded names.
+      const currentName = name => definition.removes || Object.hasOwn(available, name) ? name : MERGES.get(name) ?? name;
+      const installed = new Map(targets.map(agent => [
+        agent, new Set(Object.keys(state.agents[agent]?.skills ?? {}).map(currentName)),
+      ]));
+      const requested = [...new Set(opts.names.map(currentName))];
       const all = requested.includes('*') || !requested.length;
       if (definition.removes && requested.includes('index')) fail('index is generated automatically. Remove task skills or remove the installation without --skill.');
       for (const name of requested.filter(n => n !== '*')) {
         if (name === 'index') continue;
         if (definition.selection === 'catalog' && !Object.hasOwn(available, name)) fail(`Unknown skill: ${name}. Run ${commandLine('list')} to see available names.`);
-        if (definition.selection === 'installed' && !targets.some(a => state.agents[a] && Object.hasOwn(state.agents[a].skills, name))) fail(`Skill is not installed in the selected scope: ${name}. Run ${commandLine('list')} with the same scope options to check installations.`);
+        if (definition.selection === 'installed' && !targets.some(a => installed.get(a).has(name))) fail(`Skill is not installed in the selected scope: ${name}. Run ${commandLine('list')} with the same scope options to check installations.`);
       }
       const currentCatalog = Object.keys(available).sort();
       for (const agent of targets) {
@@ -633,15 +641,29 @@ async function main() {
       }
       const names = (!opts.skills ? [] : definition.selection === 'catalog'
         ? all ? Object.keys(available) : requested
-        : [...new Set(targets.flatMap(agent => [...Object.keys(state.agents[agent].skills), ...(discovery.get(agent) || [])]))].filter(name => all || requested.includes(name))).filter(name => name !== 'index');
+        : [...new Set(targets.flatMap(agent => [...installed.get(agent), ...(discovery.get(agent) || [])]))].filter(name => all || requested.includes(name))).filter(name => name !== 'index');
+      // Persist each replacement before retiring any of its old connections. Both
+      // operations use the normal ownership checks, preview, rollback and retry path.
+      const retired = new Map();
+      for (const agent of targets) {
+        for (const previous of Object.keys(state.agents[agent].skills)) {
+          const name = currentName(previous);
+          if (name === previous || !names.includes(name)) continue;
+          if (!retired.has(previous)) retired.set(previous, []);
+          retired.get(previous).push(agent);
+        }
+      }
       const projected = structuredClone(state);
-      for (const name of names.sort()) {
-        const selected = definition.selection === 'catalog' ? targets : targets.filter(agent => Object.hasOwn(state.agents[agent].skills, name) || discovery.get(agent)?.has(name));
-        const operation = skillOperation(base, scope, state, name, selected, definition, available);
+      for (const name of [...names.sort(), ...retired.keys()]) {
+        const selected = retired.get(name) ?? (definition.selection === 'catalog' ? targets
+          : targets.filter(agent => installed.get(agent).has(name) || discovery.get(agent)?.has(name)));
+        const action = retired.has(name) ? { removes: true } : definition;
+        const operation = skillOperation(base, scope, state, name, selected, action, available);
+        if (retired.has(name)) operation.mergedInto = currentName(name);
         inspections.push(operation);
         if (operation.changed) operations.push(operation);
         else unchanged.push(operation);
-        if (definition.removes) {
+        if (action.removes) {
           for (const agent of selected) {
             delete projected.agents[agent].skills[name];
             if (projected.agents[agent].legacy) delete projected.agents[agent].legacy[name];
@@ -704,7 +726,8 @@ async function main() {
       // Advance discovery only after every selected content/rules operation succeeds.
       // Failed batches retain their old catalog so a retry still finds pending skills.
       for (const agent of discovery.keys()) {
-        const knownCatalog = [...new Set([...(state.agents[agent].catalog || []), ...currentCatalog])].sort();
+        const formerNames = Object.keys(state.agents[agent].skills).filter(name => retired.has(name));
+        const knownCatalog = [...new Set([...(state.agents[agent].catalog || []), ...currentCatalog, ...formerNames])].sort();
         if (JSON.stringify(state.agents[agent].catalog) === JSON.stringify(knownCatalog)) continue;
         const operation = { kind: 'catalog', agent, count: knownCatalog.length, check() {}, apply() {
           const record = state.agents[agent], previous = record.catalog;

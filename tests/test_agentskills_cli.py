@@ -539,6 +539,116 @@ class AgentskillsCliTests(unittest.TestCase):
         self.assertFalse(route.exists())
         self.assertTrue(self.skill('alpha').is_dir())
 
+    def test_merge_updates_only_selected_agents_and_deduplicates_existing_destinations(self):
+        source = self.source / "skills/workflow"
+        for name in ("test", "test-unit", "test-contract"):
+            shutil.copytree(source / "alpha", source / name)
+        self.run_cli("add", "--agent", "codex", "--skill", "test-unit", "test-contract", "--no-rules")
+        self.run_cli("add", "--agent", "claude", "--skill", "test-unit", "test", "--no-rules")
+        for name in ("test-unit", "test-contract"):
+            shutil.rmtree(source / name)
+        state_file = self.project / ".agents/agentskills.json"
+        before = json.loads(state_file.read_text())
+        self.run_cli("update", "--rules-only")
+        self.assertEqual(json.loads(state_file.read_text())["agents"], before["agents"])
+        self.run_cli("update", "--agent", "codex", "--skill", "test-unit", "--no-rules")
+        state = json.loads(state_file.read_text())
+        self.assertEqual(set(state["agents"]["codex"]["skills"]), {"test", "index"})
+        self.assertEqual(set(state["agents"]["claude"]["skills"]), {"test-unit", "test", "index"})
+        self.assertFalse(self.skill("test-contract").exists())
+        self.assertTrue((self.project / ".claude/skills/test-unit/SKILL.md").is_file())
+        self.run_cli("update")
+        self.assertFalse(self.skill("test-unit").exists())
+        self.assertFalse(is_connection(self.project / ".claude/skills/test-unit"))
+        state = json.loads(state_file.read_text())
+        self.assertEqual(set(state["skills"]), {"test", "index"})
+        self.assertEqual((self.project / ".claude/skills/test").resolve(), self.skill("test"))
+        pages = self.skill("index") / "references"
+        text = "".join(p.read_text(encoding="utf-8") for p in pages.rglob("*.md"))
+        self.assertIn("../test/SKILL.md", text)
+        self.assertNotIn("../test-unit/SKILL.md", text)
+        self.assertIn("Already up to date", self.run_cli("update").stdout)
+
+    def test_merge_preserves_local_edits_and_supports_old_names_without_broadening_removal(self):
+        source = self.source / "skills/workflow"
+        for name in ("test", "test-unit"):
+            shutil.copytree(source / "alpha", source / name)
+        self.run_cli("add", "--agent", "codex", "--global", "--skill", "test-unit", "--no-rules")
+        shutil.rmtree(source / "test-unit")
+        old = self.skill("test-unit", True)
+        extra = old / "local.txt"
+        extra.write_bytes(b"Keep me")
+        self.run_cli("update", "--global", success=False)
+        self.assertEqual(extra.read_bytes(), b"Keep me")
+        self.assertFalse(self.skill("test", True).exists())
+        extra.unlink()
+        self.run_cli("update", "--global", "--skill", "test-unit")
+        self.assertFalse(is_connection(old))
+        self.assertTrue((self.skill("test", True) / "SKILL.md").is_file())
+        self.run_cli("remove", "--global", "--skill", "test-unit", success=False)
+        self.assertTrue(self.skill("test", True).exists())
+        self.run_cli("add", "--agent", "claude", "--skill", "test-unit", "test", "--no-rules")
+        self.assertTrue((self.project / ".claude/skills/test/SKILL.md").is_file())
+        self.assertFalse(self.skill("test-unit").exists())
+
+    def test_merge_requires_intact_source_and_connections_before_replacing(self):
+        source = self.source / "skills/workflow"
+        for name in ("test", "test-unit", "test-contract"):
+            shutil.copytree(source / "alpha", source / name)
+        self.run_cli("add", "--agent", "codex", "--global", "--skill", "test-unit", "test-contract", "--no-rules")
+        for name in ("test-unit", "test-contract"):
+            shutil.rmtree(source / name)
+        state_file = self.home / ".local/share/agentskills/install.json"
+        for name, message in (("test-unit", "Installed connection is missing"),
+                              ("test-contract", "Installed skill is missing")):
+            if name == "test-unit":
+                self.unlink_connection(self.skill(name, True))
+            else:
+                shutil.rmtree(self.home / ".agents/skills" / name)
+            before = state_file.read_bytes()
+            result = self.run_cli("update", "--global", "--skill", "test", success=False)
+            self.assertIn(message, result.stderr)
+            self.assertEqual(state_file.read_bytes(), before)
+            self.assertFalse(self.skill("test", True).exists())
+            self.run_cli("remove", "--global", "--skill", name, "--no-rules")
+
+    def test_merge_remembers_retired_names_for_legacy_installations(self):
+        source = self.source / "skills/workflow"
+        for name in ("queue", "plan"):
+            shutil.copytree(source / "alpha", source / name)
+        self.legacy_install(names=("queue",))
+        shutil.rmtree(source / "queue")
+        self.run_cli("update", "--global")
+        shutil.copytree(source / "alpha", source / "queue")
+        self.assertIn("Already up to date", self.run_cli("update", "--global").stdout)
+        for agent in ("codex", "claude"):
+            self.assertFalse((self.home / f".{agent}/skills/queue").exists())
+            self.assertTrue((self.home / f".{agent}/skills/plan/SKILL.md").is_file())
+
+    def test_merge_retry_preserves_source_until_replacement_is_recorded(self):
+        source = self.source / "skills/workflow"
+        for name in ("queue", "plan"):
+            shutil.copytree(source / "alpha", source / name)
+        state_file = self.legacy_install(names=("queue",))
+        shutil.rmtree(source / "queue")
+        preload = self.root / "block-save.cjs"
+        for fail_at in (1, 2):
+            preload.write_text(
+                "const fs=require('node:fs'), rename=fs.renameSync;let n=0;"
+                f"fs.renameSync=function(a,b){{if(b==={json.dumps(str(state_file))}&&++n==={fail_at})"
+                "{throw new Error('Injected failure');}return rename.apply(this,arguments);};",
+                encoding="utf-8")
+            self.run_cli("update", "--global", "--skill", "queue", success=False, env_extra=self.preload(preload))
+            state = json.loads(state_file.read_text())
+            for agent in ("codex", "claude"):
+                self.assertIn("queue", state["agents"][agent]["skills"])
+                self.assertTrue((self.home / f".{agent}/skills/queue/SKILL.md").is_file())
+                self.assertEqual((self.home / f".{agent}/skills/plan/SKILL.md").is_file(), fail_at == 2)
+        self.run_cli("update", "--global", "--skill", "queue")
+        for agent in ("codex", "claude"):
+            self.assertFalse((self.home / f".{agent}/skills/queue").exists())
+            self.assertTrue((self.home / f".{agent}/skills/plan/SKILL.md").is_file())
+
     def test_old_owned_bundled_index_is_replaced_and_user_edits_are_preserved(self):
         self.run_cli("add", "--agent", "codex", "--skill", "alpha", "--no-rules")
         index = self.skill("index")

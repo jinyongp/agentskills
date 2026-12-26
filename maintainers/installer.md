@@ -133,6 +133,12 @@ does not restore excluded skills. Records without this optional field receive al
 their first unrestricted update. Preserve this compatibility path for version 1
 and version 2 records; never infer selection history from the current skill count.
 
+For a merge, map every former name directly to its current task skill in
+`lib/skill-merges.json`. Add and update resolve these names per selected agent.
+Check ownership and integrity before applying changes, persist the replacement
+before retiring old connections, and keep the former names in catalog history.
+Explicit removal always uses the recorded name.
+
 `lib/installed-index.js` renders the installed index using the runtime template
 `templates/installed-index.md.tmpl`. npm excludes `skills/tooling/index/`; that
 source-tree catalog is only for repository navigation and skills CLI compatibility.
